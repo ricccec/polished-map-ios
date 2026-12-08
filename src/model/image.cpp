@@ -33,17 +33,21 @@ Image::Result Image::write_tileset_image(const char *f, const Tileset &tileset, 
 	bool allow_256 = Config::allow_256_tiles();
 	if (!allow_256 && off < 0x60 && off + n > 0x60) { h -= 2 * TILE_SIZE; } // skip tiles $60 to $7F
 	uchar *buffer = tileset.print_rgb(w, h, off, n);
-	return write_image(f, w, h, buffer, true);
+	Result result = write_image(f, w, h, buffer, true);
+	delete [] buffer;
+	return result;
 }
 
 Image::Result Image::write_roof_image(const char *f, const Tileset &tileset) {
 	size_t w = ROOF_TILES_PER_ROW * TILE_SIZE;
 	size_t h = ROOF_TILES_PER_COL * TILE_SIZE;
 	uchar *buffer = tileset.print_roof_rgb(w, h);
-	return write_image(f, w, h, buffer, true);
+	Result result = write_image(f, w, h, buffer, true);
+	delete [] buffer;
+	return result;
 }
 
-Image::Result Image::write_image(const char *f, size_t w, size_t h, uchar *buffer, bool is_2bpp, int pd, int d, int ld) {
+Image::Result Image::write_image(const char *f, size_t w, size_t h, const uchar *buffer, bool is_2bpp, int pd, int d, int ld) {
 	if (!ld) { ld = (int)w * d; }
 	Result result = Result::IMAGE_OK;
 	FILE *file = fl_fopen(f, "wb");
@@ -105,7 +109,6 @@ Image::Result Image::write_image(const char *f, size_t w, size_t h, uchar *buffe
 cleanup2:
 	fclose(file);
 cleanup1:
-	delete [] buffer;
 	return result;
 }
 

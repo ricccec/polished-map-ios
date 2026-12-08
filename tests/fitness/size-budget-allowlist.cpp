@@ -1,7 +1,7 @@
 #include "size-budget-allowlist.h"
 
 const std::map<std::string, int> FILES_OVER_BUDGET = {
-	{"app/main-window-callbacks.cpp", 1379},
+	{"app/main-window-callbacks.cpp", 1380},
 	{"app/main-window-edit.cpp", 298},
 	{"app/main-window-file.cpp", 1037},
 	{"app/main-window-view.cpp", 532},
@@ -26,7 +26,7 @@ const std::map<std::string, int> FUNCTIONS_OVER_BUDGET = {
 	{"app/main-window-callbacks.cpp:Main_Window::change_roof_cb", 53},
 	{"app/main-window-callbacks.cpp:Main_Window::close_cb", 52},
 	{"app/main-window-callbacks.cpp:Main_Window::exit_cb", 114},
-	{"app/main-window-callbacks.cpp:Main_Window::print_cb", 61},
+	{"app/main-window-callbacks.cpp:Main_Window::print_cb", 62},
 	{"app/main-window-edit.cpp:Main_Window::force_add_sub_metatiles", 71},
 	{"app/main-window-edit.cpp:Main_Window::resize_map", 92},
 	{"app/main-window-file.cpp:Main_Window::open_map#2", 218},
@@ -39,7 +39,7 @@ const std::map<std::string, int> FUNCTIONS_OVER_BUDGET = {
 	{"app/main.cpp:main", 58},
 	{"model/colors.cpp:Color::read_palettes", 143},
 	{"model/colors.cpp:Color::read_roof_colors", 55},
-	{"model/image.cpp:Image::write_image", 65},
+	{"model/image.cpp:Image::write_image", 64},
 	{"model/map-events.cpp:Map_Events::read_events", 57},
 	{"model/metatileset.cpp:Metatileset::read_metatiles", 52},
 	{"model/palette-map.cpp:Palette_Map::read_from", 59},

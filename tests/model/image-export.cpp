@@ -18,7 +18,7 @@ static std::string build_temporary_png_path(const char *name) {
 	return path.string();
 }
 
-TEST_CASE("exporting an RGB image leaves the pixels owned by the image" * doctest::should_fail()) {
+TEST_CASE("exporting an RGB image leaves the pixels owned by the image") {
 	uchar *pixels = new uchar[EXPORTED_IMAGE_SIZE * EXPORTED_IMAGE_SIZE * RGB_DEPTH]();
 	Fl_RGB_Image *image = new Fl_RGB_Image(pixels, EXPORTED_IMAGE_SIZE, EXPORTED_IMAGE_SIZE, RGB_DEPTH);
 	image->alloc_array = 1;
