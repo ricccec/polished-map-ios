@@ -39,6 +39,7 @@ LDFLAGS = $(shell fltk-config --use-images --ldflags) $(shell pkg-config --libs 
 
 RELEASEFLAGS = -DNDEBUG -O3 -flto -march=native
 DEBUGFLAGS = -DDEBUG -D_DEBUG -O0 -g -ggdb3 -Wall -Wextra -pedantic -Wno-unknown-pragmas -Wno-sign-compare -Wno-unused-parameter
+SANITIZEFLAGS = -fsanitize=address
 
 COMMON = $(shell find $(srcdir) -name '*.h') $(wildcard $(resdir)/*.xpm)
 SOURCES = $(shell find $(srcdir) -name '*.cpp')
@@ -89,7 +90,8 @@ $(debugdir)/%.o: $(srcdir)/%.cpp $(COMMON)
 	@mkdir -p $(@D)
 	$(CXX) -c $(CXXFLAGS) -o $@ $<
 
-test: CXXFLAGS += $(DEBUGFLAGS) -isystem $(testdir)/vendor -I$(testdir)/fitness -DSOURCE_ROOT=\"$(CURDIR)/$(srcdir)\"
+test: CXXFLAGS += $(DEBUGFLAGS) $(SANITIZEFLAGS) -isystem $(testdir)/vendor -I$(testdir)/fitness -DSOURCE_ROOT=\"$(CURDIR)/$(srcdir)\"
+test: LDFLAGS += $(SANITIZEFLAGS)
 test: $(TESTTARGET)
 	./$(TESTTARGET)
 
