@@ -1,0 +1,5 @@
+tileset johto: tiles=192 metatiles=128
+tileset johto_modern: tiles=192 metatiles=128
+tileset kanto: tiles=96 metatiles=128
+map Johto.235x135.johto.blk: blocks=31725 rgb_bytes=97459200 rgb_hash=0c733b445d8c71b7
+map Kanto.180x135.kanto.blk: blocks=24300 rgb_bytes=74649600 rgb_hash=ee7dfa8a7f4d89ee

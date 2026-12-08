@@ -43,11 +43,19 @@ COMMON = $(shell find $(srcdir) -name '*.h') $(wildcard $(resdir)/*.xpm)
 SOURCES = $(shell find $(srcdir) -name '*.cpp')
 OBJECTS = $(SOURCES:$(srcdir)/%.cpp=$(tmpdir)/%.o)
 DEBUGOBJECTS = $(SOURCES:$(srcdir)/%.cpp=$(debugdir)/%.o)
+testdir = tests
+testtmpdir = tmp/test
+TESTSOURCES = $(shell find $(testdir) -name '*.cpp' -not -path '$(testdir)/vendor/*' -not -path '$(testdir)/smoke/*')
+SMOKEOBJECT = $(testtmpdir)/smoke/smoke-run.o
+TESTOBJECTS = $(TESTSOURCES:$(testdir)/%.cpp=$(testtmpdir)/%.o)
+APPMAINOBJECT = $(debugdir)/app/main.o
+TESTTARGET = $(bindir)/polishedmap-tests
+SMOKETARGET = $(bindir)/polishedmap-smoke
 TARGET = $(bindir)/$(polishedmap)
 DEBUGTARGET = $(bindir)/$(polishedmapd)
 DESKTOP = "$(DESTDIR)$(PREFIX)/share/applications/Polished Map.desktop"
 
-.PHONY: all $(polishedmap) $(polishedmapd) release debug clean install uninstall
+.PHONY: all $(polishedmap) $(polishedmapd) release debug test smoke clean install uninstall
 
 .SUFFIXES: .o .cpp
 
@@ -78,8 +86,28 @@ $(debugdir)/%.o: $(srcdir)/%.cpp $(COMMON)
 	@mkdir -p $(@D)
 	$(CXX) -c $(CXXFLAGS) -o $@ $<
 
+test: CXXFLAGS += $(DEBUGFLAGS) -isystem $(testdir)/vendor -I$(testdir)/fitness -DSOURCE_ROOT=\"$(CURDIR)/$(srcdir)\"
+test: $(TESTTARGET)
+	./$(TESTTARGET)
+
+$(TESTTARGET): $(TESTOBJECTS) $(filter-out $(APPMAINOBJECT),$(DEBUGOBJECTS))
+	@mkdir -p $(@D)
+	$(LD) -o $@ $^ $(LDFLAGS)
+
+$(testtmpdir)/%.o: $(testdir)/%.cpp $(COMMON)
+	@mkdir -p $(@D)
+	$(CXX) -c $(CXXFLAGS) -o $@ $<
+
+smoke: CXXFLAGS += $(DEBUGFLAGS) -DPROJECT_ROOT=\"$(CURDIR)\"
+smoke: $(SMOKETARGET)
+	./$(SMOKETARGET) $(if $(ACCEPT),--accept)
+
+$(SMOKETARGET): $(SMOKEOBJECT) $(filter-out $(APPMAINOBJECT),$(DEBUGOBJECTS))
+	@mkdir -p $(@D)
+	$(LD) -o $@ $^ $(LDFLAGS)
+
 clean:
-	$(RM) $(TARGET) $(DEBUGTARGET) $(OBJECTS) $(DEBUGOBJECTS)
+	$(RM) $(TARGET) $(DEBUGTARGET) $(TESTTARGET) $(SMOKETARGET) $(OBJECTS) $(DEBUGOBJECTS) $(TESTOBJECTS) $(SMOKEOBJECT)
 
 ifdef MACOS
 

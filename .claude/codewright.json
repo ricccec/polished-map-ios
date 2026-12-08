@@ -1,0 +1,18 @@
+{
+  "paths": {
+    "master_plan": "doc/codewright/plan.md",
+    "refactor_plan": "doc/codewright/refactor-plan.md",
+    "decisions": "doc/codewright/decisions.md",
+    "status": "doc/codewright/status.md",
+    "plans": "doc/codewright/reviews/plans",
+    "reviews": "doc/codewright/reviews",
+    "rule_files": [
+      "/Users/riccardocecchi/.claude-shared/CLAUDE.md"
+    ]
+  },
+  "suites": "make test",
+  "checker": "codewright-check --range HEAD..HEAD --working-tree && make debug",
+  "smoke": "make smoke",
+  "smoke_every": 3,
+  "notify": "osascript -e \"display notification (system attribute \\\"CODEWRIGHT_NOTIFICATION\\\") with title \\\"codewright\\\" sound name \\\"Glass\\\"\""
+}
