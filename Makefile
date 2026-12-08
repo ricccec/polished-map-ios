@@ -21,6 +21,7 @@ srcdir = src
 resdir = res
 tmpdir = tmp
 debugdir = tmp/debug
+testdebugdir = tmp/test-debug
 bindir = bin
 
 # Sources live in subfolders of src/; add every src subdir (and res) to the
@@ -43,12 +44,14 @@ COMMON = $(shell find $(srcdir) -name '*.h') $(wildcard $(resdir)/*.xpm)
 SOURCES = $(shell find $(srcdir) -name '*.cpp')
 OBJECTS = $(SOURCES:$(srcdir)/%.cpp=$(tmpdir)/%.o)
 DEBUGOBJECTS = $(SOURCES:$(srcdir)/%.cpp=$(debugdir)/%.o)
+TESTDEBUGOBJECTS = $(SOURCES:$(srcdir)/%.cpp=$(testdebugdir)/%.o)
 testdir = tests
 testtmpdir = tmp/test
 TESTSOURCES = $(shell find $(testdir) -name '*.cpp' -not -path '$(testdir)/vendor/*' -not -path '$(testdir)/smoke/*')
 SMOKEOBJECT = $(testtmpdir)/smoke/smoke-run.o
 TESTOBJECTS = $(TESTSOURCES:$(testdir)/%.cpp=$(testtmpdir)/%.o)
 APPMAINOBJECT = $(debugdir)/app/main.o
+TESTAPPMAINOBJECT = $(testdebugdir)/app/main.o
 TESTTARGET = $(bindir)/polishedmap-tests
 SMOKETARGET = $(bindir)/polishedmap-smoke
 TARGET = $(bindir)/$(polishedmap)
@@ -90,11 +93,15 @@ test: CXXFLAGS += $(DEBUGFLAGS) -isystem $(testdir)/vendor -I$(testdir)/fitness 
 test: $(TESTTARGET)
 	./$(TESTTARGET)
 
-$(TESTTARGET): $(TESTOBJECTS) $(filter-out $(APPMAINOBJECT),$(DEBUGOBJECTS))
+$(TESTTARGET): $(TESTOBJECTS) $(filter-out $(TESTAPPMAINOBJECT),$(TESTDEBUGOBJECTS))
 	@mkdir -p $(@D)
 	$(LD) -o $@ $^ $(LDFLAGS)
 
 $(testtmpdir)/%.o: $(testdir)/%.cpp $(COMMON)
+	@mkdir -p $(@D)
+	$(CXX) -c $(CXXFLAGS) -o $@ $<
+
+$(testdebugdir)/%.o: $(srcdir)/%.cpp $(COMMON)
 	@mkdir -p $(@D)
 	$(CXX) -c $(CXXFLAGS) -o $@ $<
 
@@ -107,7 +114,8 @@ $(SMOKETARGET): $(SMOKEOBJECT) $(filter-out $(APPMAINOBJECT),$(DEBUGOBJECTS))
 	$(LD) -o $@ $^ $(LDFLAGS)
 
 clean:
-	$(RM) $(TARGET) $(DEBUGTARGET) $(TESTTARGET) $(SMOKETARGET) $(OBJECTS) $(DEBUGOBJECTS) $(TESTOBJECTS) $(SMOKEOBJECT)
+	$(RM) $(TARGET) $(DEBUGTARGET) $(TESTTARGET) $(SMOKETARGET) $(OBJECTS) $(DEBUGOBJECTS) $(TESTDEBUGOBJECTS) $(TESTOBJECTS) $(SMOKEOBJECT)
+	$(RM) $(testdebugdir)
 
 ifdef MACOS
 
