@@ -889,7 +889,7 @@ bool Main_Window::save_tileset() {
 	_success_dialog->message(msg);
 	_success_dialog->show(this);
 
-	if (!Config::monochrome()) {
+	if (!Config::monochrome() && !Config::prism()) {
 		Config::palette_map_path(filename, directory, tileset_name);
 		basename = fl_filename_name(filename);
 
