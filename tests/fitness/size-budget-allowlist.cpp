@@ -3,7 +3,7 @@
 const std::map<std::string, int> FILES_OVER_BUDGET = {
 	{"app/main-window-callbacks.cpp", 1380},
 	{"app/main-window-edit.cpp", 298},
-	{"app/main-window-file.cpp", 1037},
+	{"app/main-window-file.cpp", 1038},
 	{"app/main-window-view.cpp", 532},
 	{"app/main-window.cpp", 1064},
 	{"app/main-window.h", 371},
@@ -31,7 +31,7 @@ const std::map<std::string, int> FUNCTIONS_OVER_BUDGET = {
 	{"app/main-window-edit.cpp:Main_Window::resize_map", 92},
 	{"app/main-window-file.cpp:Main_Window::open_map#2", 218},
 	{"app/main-window-file.cpp:Main_Window::read_metatile_data", 108},
-	{"app/main-window-file.cpp:Main_Window::save_metatileset", 74},
+	{"app/main-window-file.cpp:Main_Window::save_metatileset", 75},
 	{"app/main-window-file.cpp:Main_Window::save_tileset", 83},
 	{"app/main-window-view.cpp:Main_Window::update_active_controls", 134},
 	{"app/main-window-view.cpp:Main_Window::update_layout", 52},

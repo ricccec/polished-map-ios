@@ -805,6 +805,7 @@ bool Main_Window::save_metatileset() {
 				msg = msg + basename_coll + "!";
 				_error_dialog->message(msg);
 				_error_dialog->show(this);
+				return false;
 			}
 		}
 
