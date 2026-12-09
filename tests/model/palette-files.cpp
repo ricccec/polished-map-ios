@@ -81,7 +81,7 @@ static std::vector<std::string> rgb_lines_of(const std::vector<std::string> &lin
 	return rgb_lines;
 }
 
-TEST_CASE("writing the palettes labels the six palette sets in order" * doctest::should_fail()) {
+TEST_CASE("writing the palettes labels the six palette sets in order") {
 	MonochromeScope scope(false);
 	TemporaryPaletteFile file("polishedmap-test-palette-set-labels.asm");
 
@@ -92,7 +92,7 @@ TEST_CASE("writing the palettes labels the six palette sets in order" * doctest:
 	CHECK(labels == EXPECTED_SET_LABELS);
 }
 
-TEST_CASE("writing the monochrome palettes labels the six palette sets in order" * doctest::should_fail()) {
+TEST_CASE("writing the monochrome palettes labels the six palette sets in order") {
 	MonochromeScope scope(true);
 	TemporaryPaletteFile file("polishedmap-test-monochrome-set-labels.asm");
 
