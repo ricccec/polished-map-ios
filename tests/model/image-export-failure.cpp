@@ -62,7 +62,7 @@ static Fl_RGB_Image *build_rgb_image(uchar *pixels) {
 	return new Fl_RGB_Image(pixels, EXPORTED_IMAGE_SIZE, EXPORTED_IMAGE_SIZE, RGB_DEPTH);
 }
 
-TEST_CASE("a PNG export that cannot create the info struct destroys the write struct" * doctest::should_fail()) {
+TEST_CASE("a PNG export that cannot create the info struct destroys the write struct") {
 	uchar *pixels = new uchar[EXPORTED_IMAGE_SIZE * EXPORTED_IMAGE_SIZE * RGB_DEPTH]();
 	Fl_RGB_Image *image = build_rgb_image(pixels);
 	std::string path = build_temporary_png_path("polishedmap-test-export-info-failure.png");

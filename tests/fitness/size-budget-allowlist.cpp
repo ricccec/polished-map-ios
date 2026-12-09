@@ -39,7 +39,7 @@ const std::map<std::string, int> FUNCTIONS_OVER_BUDGET = {
 	{"app/main.cpp:main", 58},
 	{"model/colors.cpp:Color::read_palettes", 143},
 	{"model/colors.cpp:Color::read_roof_colors", 55},
-	{"model/image.cpp:Image::write_image", 64},
+	{"model/image.cpp:Image::write_image", 63},
 	{"model/map-events.cpp:Map_Events::read_events", 57},
 	{"model/metatileset.cpp:Metatileset::read_metatiles", 52},
 	{"model/palette-map.cpp:Palette_Map::read_from", 59},

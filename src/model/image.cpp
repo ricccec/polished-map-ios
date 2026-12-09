@@ -57,7 +57,7 @@ Image::Result Image::write_image(const char *f, size_t w, size_t h, const uchar 
 		png_structp png = png_create_write_struct(PNG_LIBPNG_VER_STRING, NULL, NULL, NULL);
 		if (!png) { result = Result::IMAGE_BAD_PNG; goto cleanup2; }
 		png_infop info = png_create_info_struct(png);
-		if (!info) { result = Result::IMAGE_BAD_PNG; goto cleanup2; }
+		if (!info) { png_destroy_write_struct(&png, NULL); result = Result::IMAGE_BAD_PNG; goto cleanup2; }
 		png_init_io(png, file);
 		// Set compression options
 		png_set_compression_level(png, Z_BEST_COMPRESSION);
@@ -104,7 +104,6 @@ Image::Result Image::write_image(const char *f, size_t w, size_t h, const uchar 
 		png_write_end(png, NULL);
 		delete [] png_row;
 		png_destroy_write_struct(&png, &info);
-		png_free_data(png, info, PNG_FREE_ALL, -1);
 	}
 cleanup2:
 	fclose(file);
