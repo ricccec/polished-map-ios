@@ -103,7 +103,7 @@ bool Palette_Map::write_palette_map(const char *f) {
 	FILE *file = fl_fopen(f, "wb");
 	if (!file) { return false; }
 	size_t n = MAX_NUM_TILES;
-	while (_palette[n-1] == Palette::UNDEFINED) { n--; }
+	while (n > 0 && _palette[n-1] == Palette::UNDEFINED) { n--; }
 	for (size_t i = 0; i < n; i++) {
 		if (!Config::allow_256_tiles() && (i == 0x60 || i == 0xe0)) {
 			fputs(Config::allow_priority()

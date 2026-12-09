@@ -73,7 +73,7 @@ static int run_writing_all_undefined_map_in_child(const std::string &path) {
 	return exit_status_of_child(child);
 }
 
-TEST_CASE("writing a palette map with every tile undefined does not read before the map" * doctest::should_fail()) {
+TEST_CASE("writing a palette map with every tile undefined does not read before the map") {
 	TileSettingsScope settings(true, false);
 	TemporaryPaletteMapFile file("polishedmap-test-palette-map-all-undefined-status.asm");
 
