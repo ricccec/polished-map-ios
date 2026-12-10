@@ -18,3 +18,6 @@ include/FL/
 
 # no static analysis files
 *.cppcheck
+
+# codewright workflow notes (plans, reviews, register, status): local only
+/doc/codewright/
