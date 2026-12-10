@@ -202,7 +202,7 @@ static void check_metatile_has_entry_collisions(Metatileset &metatileset, size_t
 	}
 }
 
-TEST_CASE("a binary collisions file read into an empty blockset reads nothing" * doctest::should_fail()) {
+TEST_CASE("a binary collisions file read into an empty blockset reads nothing") {
 	const std::vector<EntryCountRow> rows = {
 		{"1 entry", ONE_ENTRY},
 		{"256 entries", MAX_NUM_METATILES},
@@ -211,7 +211,7 @@ TEST_CASE("a binary collisions file read into an empty blockset reads nothing" *
 	check_every_row_reads_nothing_into_empty_blockset(true, rows);
 }
 
-TEST_CASE("an asm collisions file read into an empty blockset reads nothing" * doctest::should_fail()) {
+TEST_CASE("an asm collisions file read into an empty blockset reads nothing") {
 	const std::vector<EntryCountRow> rows = {
 		{"1 line", ONE_ENTRY},
 		{"256 lines", MAX_NUM_METATILES},

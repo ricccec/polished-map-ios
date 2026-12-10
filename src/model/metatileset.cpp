@@ -359,7 +359,7 @@ Metatileset::Result Metatileset::read_asm_collisions(const char *f)
 	} // cannot load file
 
 	size_t i = 0;
-	while (ifs.good())
+	while (i < _num_metatiles && ifs.good())
 	{
 		std::string line;
 		std::getline(ifs, line);
@@ -382,10 +382,7 @@ Metatileset::Result Metatileset::read_asm_collisions(const char *f)
 		_metatiles[i]->collision(Quadrant::TOP_RIGHT, c2);
 		_metatiles[i]->collision(Quadrant::BOTTOM_LEFT, c3);
 		_metatiles[i]->collision(Quadrant::BOTTOM_RIGHT, c4);
-		if (++i == _num_metatiles)
-		{
-			break;
-		}
+		++i;
 	}
 
 	_bin_collisions = false;
@@ -408,7 +405,7 @@ Metatileset::Result Metatileset::read_bin_collisions(const char *f)
 
 	size_t i = 0;
 	uchar data[NUM_QUADRANTS] = {};
-	while (!feof(file))
+	while (i < _num_metatiles && !feof(file))
 	{
 		size_t c = fread(data, 1, NUM_QUADRANTS, file);
 		if (!c)
@@ -424,10 +421,7 @@ Metatileset::Result Metatileset::read_bin_collisions(const char *f)
 		{
 			_metatiles[i]->bin_collision((Quadrant)j, data[j]);
 		}
-		if (++i == _num_metatiles)
-		{
-			break;
-		}
+		++i;
 	}
 
 	fclose(file);

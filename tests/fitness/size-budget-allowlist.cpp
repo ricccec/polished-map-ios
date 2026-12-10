@@ -10,7 +10,7 @@ const std::map<std::string, int> FILES_OVER_BUDGET = {
 	{"io/config.cpp", 337},
 	{"model/colors.cpp", 427},
 	{"model/event.cpp", 402},
-	{"model/metatileset.cpp", 494},
+	{"model/metatileset.cpp", 488},
 	{"model/tiled-image.cpp", 289},
 	{"model/tileset.cpp", 268},
 	{"util/themes.cpp", 3222},
