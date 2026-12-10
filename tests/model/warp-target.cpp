@@ -85,7 +85,7 @@ static void check_every_destination_is_refused(const std::vector<DestinationLeng
 	}
 }
 
-TEST_CASE("a warp destination longer than the path buffer is refused" * doctest::should_fail()) {
+TEST_CASE("a warp destination longer than the path buffer is refused") {
 	size_t directory_length = std::string(MAPS_DIRECTORY).size();
 	std::vector<DestinationLengthRow> rows = {
 		{"first destination length that overruns the buffer", PATH_BUFFER_SIZE - directory_length},
@@ -95,7 +95,7 @@ TEST_CASE("a warp destination longer than the path buffer is refused" * doctest:
 	check_every_destination_is_refused(rows);
 }
 
-TEST_CASE("a warp path that fills the buffer exactly to its last byte is refused" * doctest::should_fail()) {
+TEST_CASE("a warp path that fills the buffer exactly to its last byte is refused") {
 	std::string destination = destination_with_target_path_of_length(PATH_BUFFER_SIZE);
 	REQUIRE(std::string(MAPS_DIRECTORY).size() + destination.size() + std::string(BLK_EXTENSION).size() == PATH_BUFFER_SIZE);
 	std::vector<DestinationLengthRow> rows = {{"path of exactly the buffer size", destination.size()}};
