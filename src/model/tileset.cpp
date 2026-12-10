@@ -58,7 +58,7 @@ void Tileset::update_palettes(Palettes l) {
 uchar *Tileset::print_rgb(size_t w, size_t h, size_t off, size_t n) const {
 	uchar *buffer = new uchar[w * h * NUM_CHANNELS]();
 	std::fill_n(buffer, w * h * NUM_CHANNELS, (uchar)0xff);
-	bool allow_256_tiles = Config::allow_256_tiles();
+	bool allow_256_tiles = Config::allow_256_tiles() || Config::prism();
 	for (size_t i = 0; i < n; i++) {
 		size_t j = i + off;
 		if (!allow_256_tiles && j == 0x60) { i += 0x1f; continue; }

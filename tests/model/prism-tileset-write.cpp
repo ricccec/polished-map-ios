@@ -111,7 +111,7 @@ static size_t first_tile_with_different_hues(const Tileset &expected, size_t exp
 	return count;
 }
 
-TEST_CASE("writing the tileset of a Prism project succeeds" * doctest::should_fail()) {
+TEST_CASE("writing the tileset of a Prism project succeeds") {
 	TilesetSettingsScope settings(true, false, true);
 	TemporaryPngFile fixture("polishedmap-test-prism-write-success-fixture.png");
 	TemporaryPngFile out("polishedmap-test-prism-write-success-out.png");
@@ -124,8 +124,7 @@ TEST_CASE("writing the tileset of a Prism project succeeds" * doctest::should_fa
 	CHECK(failed_path == nullptr);
 }
 
-TEST_CASE("writing the tileset of a Prism project with 256 tiles off keeps tiles $60 to $7F"
-	* doctest::should_fail()) {
+TEST_CASE("writing the tileset of a Prism project with 256 tiles off keeps tiles $60 to $7F") {
 	TilesetSettingsScope settings(true, false, false);
 	TemporaryPngFile fixture("polishedmap-test-prism-write-256-off-fixture.png");
 	TemporaryPngFile out("polishedmap-test-prism-write-256-off-out.png");
@@ -143,8 +142,7 @@ TEST_CASE("writing the tileset of a Prism project with 256 tiles off keeps tiles
 	CHECK(different_tile == FIXTURE_TILES);
 }
 
-TEST_CASE("writing the tileset of a Prism project from an offset writes the tiles after it"
-	* doctest::should_fail()) {
+TEST_CASE("writing the tileset of a Prism project from an offset writes the tiles after it") {
 	TilesetSettingsScope settings(true, false, true);
 	TemporaryPngFile fixture("polishedmap-test-prism-write-offset-fixture.png");
 	TemporaryPngFile out("polishedmap-test-prism-write-offset-out.png");
