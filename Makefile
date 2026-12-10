@@ -1,3 +1,4 @@
+# Needs FLTK's fltk-config on PATH, and libpng and libxpm visible to pkg-config.
 UNAME := $(shell uname)
 ifeq ($(UNAME), Darwin)
 MACOS = 1
@@ -62,7 +63,7 @@ TARGET = $(bindir)/$(polishedmap)
 DEBUGTARGET = $(bindir)/$(polishedmapd)
 DESKTOP = "$(DESTDIR)$(PREFIX)/share/applications/Polished Map.desktop"
 
-.PHONY: all $(polishedmap) $(polishedmapd) release debug test smoke clean install uninstall
+.PHONY: all $(polishedmap) $(polishedmapd) release debug test smoke check clean install uninstall
 
 .SUFFIXES: .o .cpp
 
@@ -121,6 +122,8 @@ smoke: $(SMOKETARGET)
 $(SMOKETARGET): $(SMOKEOBJECT) $(filter-out $(SMOKEAPPMAINOBJECT),$(SMOKEDEBUGOBJECTS))
 	@mkdir -p $(@D)
 	$(LD) -o $@ $^ $(LDFLAGS)
+
+check: test smoke
 
 clean:
 	$(RM) $(TARGET) $(DEBUGTARGET) $(TESTTARGET) $(SMOKETARGET) $(OBJECTS) $(DEBUGOBJECTS) $(TESTDEBUGOBJECTS) $(SMOKEDEBUGOBJECTS) $(TESTOBJECTS) $(SMOKEOBJECT)
