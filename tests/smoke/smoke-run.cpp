@@ -1,6 +1,6 @@
 // Loads the example/ project through the model the way the app opens a map, prints one line of
 // numbers per scenario, and compares them with the recorded run in tests/smoke/last-run.txt.
-// Pass --accept to record the current numbers.
+// The run fails without a recorded run; pass --accept to record the current numbers.
 
 #include <algorithm>
 #include <cstdint>
@@ -24,6 +24,9 @@ namespace {
 const std::string EXAMPLE_PROJECT = std::string(PROJECT_ROOT) + "/example/";
 const std::string RECORDED_RUN_PATH = std::string(PROJECT_ROOT) + "/tests/smoke/last-run.txt";
 const Palettes SMOKE_PALETTES = Palettes::DAY;
+
+const int EXIT_CHANGED = 1;
+const int EXIT_NO_RECORDED_RUN = 2;
 
 const uint64_t FNV_OFFSET_BASIS = 1469598103934665603ULL;
 const uint64_t FNV_PRIME = 1099511628211ULL;
@@ -155,19 +158,27 @@ int count_changed_lines(const std::vector<std::string> &current, const std::vect
 	return changed;
 }
 
+void report_missing_recorded_run() {
+	std::cout << "smoke: no recorded run in " << RECORDED_RUN_PATH << "; record one with: make smoke ACCEPT=1\n";
+}
+
 }
 
 int main(int argc, char **argv) {
 	bool accept = argc > 1 && std::string(argv[1]) == "--accept";
 	std::vector<std::string> current = run_all_scenarios();
 	std::vector<std::string> recorded = read_recorded_run();
-	if (accept || recorded.empty()) {
+	if (accept) {
 		write_recorded_run(current);
 		for (const std::string &line : current) { std::cout << "  recorded " << line << '\n'; }
 		std::cout << "smoke: " << current.size() << " scenarios recorded\n";
 		return 0;
 	}
+	if (recorded.empty()) {
+		report_missing_recorded_run();
+		return EXIT_NO_RECORDED_RUN;
+	}
 	int changed = count_changed_lines(current, recorded);
 	std::cout << "smoke: " << current.size() << " scenarios, " << changed << " changed since the recorded run\n";
-	return changed == 0 ? 0 : 1;
+	return changed == 0 ? 0 : EXIT_CHANGED;
 }
