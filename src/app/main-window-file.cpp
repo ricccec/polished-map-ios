@@ -428,19 +428,16 @@ void Main_Window::warp_to_map(Event *e) {
 	std::string destination = e->warp_destination().first;
 	if (destination.empty()) { return; }
 
-	char filename[FL_PATH_MAX] = {};
-	strcpy(filename, _blk_file.c_str());
-	strcpy(const_cast<char *>(fl_filename_name(filename)), destination.c_str());
-	strcat(filename, fl_filename_ext(_blk_file.c_str()));
+	std::string filename = warp_target_path(_blk_file, destination);
 
-	const char *basename = fl_filename_name(filename);
-	if (!strcmp(filename, _blk_file.c_str())) {
+	const char *basename = fl_filename_name(filename.c_str());
+	if (filename == _blk_file) {
 		std::string msg = basename;
 		msg = msg + " is already open!";
 		_error_dialog->message(msg);
 		_error_dialog->show(this);
 	}
-	else if (file_exists(filename)) {
+	else if (file_exists(filename.c_str())) {
 		if (unsaved()) {
 			std::string msg = modified_filename();
 			msg = msg + " has unsaved changes!\n\n"
@@ -449,7 +446,7 @@ void Main_Window::warp_to_map(Event *e) {
 			_unsaved_dialog->show(this);
 			if (_unsaved_dialog->canceled()) { return; }
 		}
-		open_map(filename);
+		open_map(filename.c_str());
 	}
 	else {
 		std::string msg = "Could not warp to ";

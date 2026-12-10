@@ -156,3 +156,11 @@ bool Map_Events::write_event_script(const char *f) {
 	_mod_time = file_modified(f);
 	return true;
 }
+
+std::string warp_target_path(const std::string &blk_file, const std::string &destination) {
+	char filename[FL_PATH_MAX] = {};
+	strcpy(filename, blk_file.c_str());
+	strcpy(const_cast<char *>(fl_filename_name(filename)), destination.c_str());
+	strcat(filename, fl_filename_ext(blk_file.c_str()));
+	return filename;
+}

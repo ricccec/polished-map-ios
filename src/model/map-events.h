@@ -44,4 +44,6 @@ public:
 	bool write_event_script(const char *f);
 };
 
+std::string warp_target_path(const std::string &blk_file, const std::string &destination);
+
 #endif

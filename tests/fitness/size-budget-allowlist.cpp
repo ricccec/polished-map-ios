@@ -3,7 +3,7 @@
 const std::map<std::string, int> FILES_OVER_BUDGET = {
 	{"app/main-window-callbacks.cpp", 1380},
 	{"app/main-window-edit.cpp", 298},
-	{"app/main-window-file.cpp", 1038},
+	{"app/main-window-file.cpp", 1035},
 	{"app/main-window-view.cpp", 532},
 	{"app/main-window.cpp", 1064},
 	{"app/main-window.h", 371},
