@@ -101,6 +101,103 @@ static auto bit_flipped = ([]() constexpr {
 	return a;
 })();
 
+#define LZ_RELATIVE_FLAG 0x80
+#define LZ_RELATIVE_MASK 0x7f
+
+struct Lz_Input {
+	const std::vector<uchar> &bytes;
+	size_t address;
+	bool has(size_t count) const { return bytes.size() - address >= count; }
+	uchar next() { return bytes[address++]; }
+};
+
+static Tiled_Image::Result read_lz_reference_offset(Lz_Input &in, size_t marker, int &offset) {
+	if (!in.has(1)) { return Tiled_Image::Result::IMG_TOO_SHORT; }
+	uchar b = in.next();
+	if (b >= LZ_RELATIVE_FLAG) {
+		offset = (int)marker - (int)(b & LZ_RELATIVE_MASK) - 1;
+	}
+	else {
+		if (!in.has(1)) { return Tiled_Image::Result::IMG_TOO_SHORT; }
+		offset = (int)b * 0x100 + in.next();
+	}
+	if (offset < 0 || offset >= (int)marker) { return Tiled_Image::Result::IMG_BAD_CMD; }
+	return Tiled_Image::Result::IMG_OK;
+}
+
+static Tiled_Image::Result copy_lz_reference(Lz_Command cmd, int length, Lz_Input &in, std::vector<uchar> &out, size_t &marker) {
+	int offset = 0;
+	Tiled_Image::Result offset_result = read_lz_reference_offset(in, marker, offset);
+	if (offset_result != Tiled_Image::Result::IMG_OK) { return offset_result; }
+	switch (cmd) {
+	case Lz_Command::LZ_REPEAT:
+		// Repeat bytes from output.
+		for (int i = 0; i < length; i++) {
+			out[marker++] = out[offset + i];
+		}
+		break;
+	case Lz_Command::LZ_FLIP:
+		// Repeat flipped bytes from output.
+		for (int i = 0; i < length; i++) {
+			out[marker++] = bit_flipped[out[offset + i]];
+		}
+		break;
+	default:
+		// Repeat reversed bytes from output.
+		if (length - 1 > offset) { return Tiled_Image::Result::IMG_BAD_CMD; }
+		for (int i = 0; i < length; i++) {
+			out[marker++] = out[offset - i];
+		}
+		break;
+	}
+	return Tiled_Image::Result::IMG_OK;
+}
+
+static Tiled_Image::Result decode_lz_command(Lz_Command cmd, int length, Lz_Input &in, std::vector<uchar> &out, size_t &marker) {
+	if (cmd == Lz_Command::LZ_LONG) { return Tiled_Image::Result::IMG_BAD_CMD; }
+	if ((size_t)length > out.size() - marker) { return Tiled_Image::Result::IMG_TOO_LARGE; }
+	uchar q[2];
+	switch (cmd) {
+	case Lz_Command::LZ_LITERAL:
+		// Copy data directly.
+		if (!in.has(length)) { return Tiled_Image::Result::IMG_TOO_SHORT; }
+		for (int i = 0; i < length; i++) {
+			out[marker++] = in.next();
+		}
+		break;
+	case Lz_Command::LZ_ITERATE:
+		// Write one byte repeatedly.
+		if (!in.has(1)) { return Tiled_Image::Result::IMG_TOO_SHORT; }
+		q[0] = in.next();
+		for (int i = 0; i < length; i++) {
+			out[marker++] = q[0];
+		}
+		break;
+	case Lz_Command::LZ_ALTERNATE:
+		// Write alternating bytes.
+		if (!in.has(2)) { return Tiled_Image::Result::IMG_TOO_SHORT; }
+		q[0] = in.next();
+		q[1] = in.next();
+		for (int i = 0; i < length; i++) {
+			out[marker++] = q[i & 1];
+		}
+		break;
+	case Lz_Command::LZ_BLANK:
+		// Write zeros.
+		for (int i = 0; i < length; i++) {
+			out[marker++] = 0;
+		}
+		break;
+	case Lz_Command::LZ_REPEAT:
+	case Lz_Command::LZ_FLIP:
+	case Lz_Command::LZ_REVERSE:
+		return copy_lz_reference(cmd, length, in, out, marker);
+	default:
+		return Tiled_Image::Result::IMG_BAD_CMD;
+	}
+	return Tiled_Image::Result::IMG_OK;
+}
+
 Tiled_Image::Result Tiled_Image::read_lz_graphics(const char *f) {
 	FILE *file = fl_fopen(f, "rb");
 	if (!file) { return (_result = Result::IMG_BAD_FILE); }
@@ -113,81 +210,26 @@ Tiled_Image::Result Tiled_Image::read_lz_graphics(const char *f) {
 
 	size_t marker = 0, limit = MAX_NUM_TILES * BYTES_PER_2BPP_TILE;
 	std::vector <uchar> twobpp_data(limit);
-	for (size_t address = 0;;) {
-		uchar q[2];
-		int offset;
-		uchar b = lz_data[address++];
+	Lz_Input in = {lz_data, 0};
+	for (;;) {
+		if (!in.has(1)) { return (_result = Result::IMG_TOO_SHORT); }
+		uchar b = in.next();
 		if (b == LZ_END) { break; }
 		if (marker >= limit) { return (_result = Result::IMG_TOO_LARGE); }
 		Lz_Command cmd = (Lz_Command)((b & 0xe0) >> 5);
 		int length = 0;
 		if (cmd == Lz_Command::LZ_LONG) {
+			if (!in.has(1)) { return (_result = Result::IMG_TOO_SHORT); }
 			cmd = (Lz_Command)((b & 0x1c) >> 2);
 			length = (int)(b & 0x03) * 0x100;
-			b = lz_data[address++];
+			b = in.next();
 			length += (int)b + 1;
 		}
 		else {
 			length = (int)(b & 0x1f) + 1;
 		}
-		switch (cmd) {
-		case Lz_Command::LZ_LITERAL:
-			// Copy data directly.
-			for (int i = 0; i < length; i++) {
-				twobpp_data[marker++] = lz_data[address++];
-			}
-			break;
-		case Lz_Command::LZ_ITERATE:
-			// Write one byte repeatedly.
-			b = lz_data[address++];
-			for (int i = 0; i < length; i++) {
-				twobpp_data[marker++] = b;
-			}
-			break;
-		case Lz_Command::LZ_ALTERNATE:
-			// Write alternating bytes.
-			q[0] = lz_data[address++];
-			q[1] = lz_data[address++];
-			// Copy data directly.
-			for (int i = 0; i < length; i++) {
-				twobpp_data[marker++] = q[i & 1];
-			}
-			break;
-		case Lz_Command::LZ_BLANK:
-			// Write zeros.
-			for (int i = 0; i < length; i++) {
-				twobpp_data[marker++] = 0;
-			}
-			break;
-		case Lz_Command::LZ_REPEAT:
-			// Repeat bytes from output.
-			b = lz_data[address++];
-			offset = b >= 0x80 ? (int)marker - (int)(b & 0x7f) - 1 : (int)b * 0x100 + lz_data[address++];
-			for (int i = 0; i < length; i++) {
-				twobpp_data[marker++] = twobpp_data[offset + i];
-			}
-			break;
-		case Lz_Command::LZ_FLIP:
-			// Repeat flipped bytes from output.
-			b = lz_data[address++];
-			offset = b >= 0x80 ? (int)marker - (int)(b & 0x7f) - 1 : (int)b * 0x100 + lz_data[address++];
-			for (int i = 0; i < length; i++) {
-				b = twobpp_data[offset + i];
-				twobpp_data[marker++] = bit_flipped[b];
-			}
-			break;
-		case Lz_Command::LZ_REVERSE:
-			// Repeat reversed bytes from output.
-			b = lz_data[address++];
-			offset = b >= 0x80 ? (int)marker - (int)(b & 0x7f) - 1 : (int)b * 0x100 + lz_data[address++];
-			for (int i = 0; i < length; i++) {
-				twobpp_data[marker++] = twobpp_data[offset - i];
-			}
-			break;
-		case Lz_Command::LZ_LONG:
-		default:
-			return (_result = Result::IMG_BAD_CMD);
-		}
+		Result command_result = decode_lz_command(cmd, length, in, twobpp_data, marker);
+		if (command_result != Result::IMG_OK) { return (_result = command_result); }
 	}
 
 	return (_result = parse_2bpp_data(twobpp_data));

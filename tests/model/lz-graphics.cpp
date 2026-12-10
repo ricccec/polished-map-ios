@@ -165,7 +165,6 @@ static void check_every_row_is_rejected_with(const std::vector<NamedStream> &row
 }
 
 TEST_CASE("a .2bpp.lz stream that ends inside a command is too short"
-	* doctest::should_fail()
 	* doctest::description("D15: a truncated stream reports IMG_TOO_SHORT without a read past the file")) {
 	Stream one_byte_literal = short_command(LITERAL, 1, {0x11});
 	std::vector<NamedStream> rows = {
@@ -183,7 +182,6 @@ TEST_CASE("a .2bpp.lz stream that ends inside a command is too short"
 }
 
 TEST_CASE("a .2bpp.lz command that would write past the output is too large"
-	* doctest::should_fail()
 	* doctest::description("D15: a command crossing the output limit reports IMG_TOO_LARGE")) {
 	Stream fill = fill_all_but_one_byte();
 	Stream end = end_marker();
@@ -214,7 +212,6 @@ static std::vector<NamedStream> back_reference_rows(LzCommand command, const cha
 }
 
 TEST_CASE("a .2bpp.lz back-reference outside the written bytes is a bad command"
-	* doctest::should_fail()
 	* doctest::description("D15: a repeat, flip or reverse reading unwritten bytes reports IMG_BAD_CMD")) {
 	static const char *const repeat_names[4] = {
 		"a repeat of unwritten bytes at offset 16", "a repeat at an offset equal to the marker",
