@@ -22,6 +22,7 @@ resdir = res
 tmpdir = tmp
 debugdir = tmp/debug
 testdebugdir = tmp/test-debug
+smokedebugdir = tmp/smoke-debug
 bindir = bin
 
 # Sources live in subfolders of src/; add every src subdir (and res) to the
@@ -46,6 +47,7 @@ SOURCES = $(shell find $(srcdir) -name '*.cpp')
 OBJECTS = $(SOURCES:$(srcdir)/%.cpp=$(tmpdir)/%.o)
 DEBUGOBJECTS = $(SOURCES:$(srcdir)/%.cpp=$(debugdir)/%.o)
 TESTDEBUGOBJECTS = $(SOURCES:$(srcdir)/%.cpp=$(testdebugdir)/%.o)
+SMOKEDEBUGOBJECTS = $(SOURCES:$(srcdir)/%.cpp=$(smokedebugdir)/%.o)
 testdir = tests
 testtmpdir = tmp/test
 TESTSOURCES = $(shell find $(testdir) -name '*.cpp' -not -path '$(testdir)/vendor/*' -not -path '$(testdir)/smoke/*')
@@ -53,6 +55,7 @@ SMOKEOBJECT = $(testtmpdir)/smoke/smoke-run.o
 TESTOBJECTS = $(TESTSOURCES:$(testdir)/%.cpp=$(testtmpdir)/%.o)
 APPMAINOBJECT = $(debugdir)/app/main.o
 TESTAPPMAINOBJECT = $(testdebugdir)/app/main.o
+SMOKEAPPMAINOBJECT = $(smokedebugdir)/app/main.o
 TESTTARGET = $(bindir)/polishedmap-tests
 SMOKETARGET = $(bindir)/polishedmap-smoke
 TARGET = $(bindir)/$(polishedmap)
@@ -107,17 +110,21 @@ $(testdebugdir)/%.o: $(srcdir)/%.cpp $(COMMON)
 	@mkdir -p $(@D)
 	$(CXX) -c $(CXXFLAGS) -o $@ $<
 
+$(smokedebugdir)/%.o: $(srcdir)/%.cpp $(COMMON)
+	@mkdir -p $(@D)
+	$(CXX) -c $(CXXFLAGS) -o $@ $<
+
 smoke: CXXFLAGS += $(DEBUGFLAGS) -DPROJECT_ROOT=\"$(CURDIR)\"
 smoke: $(SMOKETARGET)
 	./$(SMOKETARGET) $(if $(ACCEPT),--accept)
 
-$(SMOKETARGET): $(SMOKEOBJECT) $(filter-out $(APPMAINOBJECT),$(DEBUGOBJECTS))
+$(SMOKETARGET): $(SMOKEOBJECT) $(filter-out $(SMOKEAPPMAINOBJECT),$(SMOKEDEBUGOBJECTS))
 	@mkdir -p $(@D)
 	$(LD) -o $@ $^ $(LDFLAGS)
 
 clean:
-	$(RM) $(TARGET) $(DEBUGTARGET) $(TESTTARGET) $(SMOKETARGET) $(OBJECTS) $(DEBUGOBJECTS) $(TESTDEBUGOBJECTS) $(TESTOBJECTS) $(SMOKEOBJECT)
-	$(RM) $(testdebugdir)
+	$(RM) $(TARGET) $(DEBUGTARGET) $(TESTTARGET) $(SMOKETARGET) $(OBJECTS) $(DEBUGOBJECTS) $(TESTDEBUGOBJECTS) $(SMOKEDEBUGOBJECTS) $(TESTOBJECTS) $(SMOKEOBJECT)
+	$(RM) $(testdebugdir) $(smokedebugdir)
 
 ifdef MACOS
 
