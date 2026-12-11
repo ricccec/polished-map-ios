@@ -16,6 +16,7 @@
 #include "utils.h"
 #include "option-dialogs.h"
 #include "parse-asm.h"
+#include "map-constants.h"
 
 Option_Dialog::Option_Dialog(int w, const char *t) : _width(w), _title(t), _canceled(false),
 	_dialog(NULL), _content(NULL), _ok_button(NULL), _cancel_button(NULL) {}
@@ -196,7 +197,8 @@ bool Map_Options_Dialog::guess_map_size(const char *filename, const char *direct
 			&& macro != "mapgroup" // "mapgroup": pokecrystal pre-2018
 			&& macro != "mapconst" // "mapconst": pokered
 		) { continue; }
-		bool w_x_h = macro == "map_const";
+		const Map_Size_Field_Order field_order = macro == "map_const" ?
+			Map_Size_Field_Order::WIDTH_FIRST : Map_Size_Field_Order::HEIGHT_FIRST;
 
 		std::string map;
 		std::getline(lss, map, ',');
@@ -204,14 +206,7 @@ bool Map_Options_Dialog::guess_map_size(const char *filename, const char *direct
 		if (map != constant) { continue; } // rgbasm is case-sensitive
 
 		int w, h;
-		char comma;
-		if (w_x_h) {
-			lss >> w >> comma >> h;
-		}
-		else {
-			lss >> h >> comma >> w;
-		}
-		if (valid_size(w, h)) {
+		if (read_map_constant_size(lss, field_order, w, h)) {
 			int i = add_map_size(w, h);
 			select_map_size(i);
 			return true;
@@ -512,7 +507,7 @@ void Map_Options_Dialog::add_valid_sizes(size_t n) {
 	int s = (int)n;
 	for (int w = s; w >= 1; w--) {
 		int h = s / w;
-		if (valid_size(w, h) && w * h == s) {
+		if (is_valid_map_size(w, h) && w * h == s) {
 			add_map_size(w, h);
 		}
 	}

@@ -80,7 +80,6 @@ protected:
 	void initialize_content(void);
 	int refresh_content(int ww, int dy);
 private:
-	static inline bool valid_size(int w, int h) { return 1 <= w && w <= 255 && 1 <= h && h <= 255; }
 	static void select_valid_size_cb(Dropdown *d, Map_Options_Dialog *md);
 };
 
