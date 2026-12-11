@@ -89,22 +89,22 @@ static void check_canceled_dialog_puts_boxes_back(const Print_Options &saved, co
 	check_boxes_are(*dialog, saved);
 }
 
-TEST_CASE("a cancelled print dialog leaves the print options as they were" * doctest::should_fail()) {
+TEST_CASE("a cancelled print dialog leaves the print options as they were") {
 	INFO("saved all off, boxes all on");
 	check_canceled_dialog_leaves_config(ALL_OFF, ALL_ON);
 }
 
-TEST_CASE("a cancelled print dialog keeps the print options that were on" * doctest::should_fail()) {
+TEST_CASE("a cancelled print dialog keeps the print options that were on") {
 	INFO("saved all on, boxes all off");
 	check_canceled_dialog_leaves_config(ALL_ON, ALL_OFF);
 }
 
-TEST_CASE("a cancelled print dialog puts each box back from the saved options" * doctest::should_fail()) {
+TEST_CASE("a cancelled print dialog puts each box back from the saved options") {
 	INFO("saved all off, boxes all on");
 	check_canceled_dialog_puts_boxes_back(ALL_OFF, ALL_ON);
 }
 
-TEST_CASE("a cancelled print dialog puts each box back to on when the saved options are on" * doctest::should_fail()) {
+TEST_CASE("a cancelled print dialog puts each box back to on when the saved options are on") {
 	INFO("saved all on, boxes all off");
 	check_canceled_dialog_puts_boxes_back(ALL_ON, ALL_OFF);
 }
