@@ -23,8 +23,8 @@ public:
 	~Help_Window();
 	inline void title(const char *t) { _title = t; }
 	inline void content(const char *c) { _content = c; }
-private:
 	void initialize(void);
+private:
 	void refresh(void);
 public:
 	void show(const Fl_Widget *p);

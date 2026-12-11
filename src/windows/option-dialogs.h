@@ -32,8 +32,8 @@ public:
 	virtual ~Option_Dialog();
 	inline bool canceled(void) const { return _canceled; }
 	inline void canceled(bool c) { _canceled = c; }
-protected:
 	void initialize(void);
+protected:
 	void refresh(void);
 	virtual void initialize_content(void) = 0;
 	virtual int refresh_content(int ww, int dy) = 0;
@@ -209,8 +209,8 @@ public:
 	inline void events(bool e) { initialize(); _events->value(e); }
 	inline bool warp_ids(void) const { return !!_warp_ids->value(); }
 	inline void warp_ids(bool w) { initialize(); _warp_ids->value(w); }
-private:
 	void initialize(void);
+private:
 	void refresh(void);
 public:
 	inline bool initialized(void) const { return !!_dialog; }

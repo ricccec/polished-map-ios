@@ -39,8 +39,8 @@ protected:
 public:
 	Abstract_Palette_Window(int x, int y);
 	virtual ~Abstract_Palette_Window();
-protected:
 	void initialize(void);
+protected:
 	void initialize_inputs(int ox, int oy, int ss, int bx, int by);
 	void update_color(Fl_Widget *wgt);
 	virtual void initial_setup(void) = 0;
