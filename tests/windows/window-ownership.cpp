@@ -239,35 +239,35 @@ static std::vector<WindowRow> every_window_and_dialog() {
 	return rows;
 }
 
-TEST_CASE("a help window is destroyed without a double delete" * doctest::should_fail()) {
+TEST_CASE("a help window is destroyed without a double delete") {
 	check_destroyed_without_crash(HELP_WINDOW);
 }
 
-TEST_CASE("a roof window is destroyed without a double delete" * doctest::should_fail()) {
+TEST_CASE("a roof window is destroyed without a double delete") {
 	check_destroyed_without_crash(ROOF_WINDOW);
 }
 
-TEST_CASE("a block window is destroyed without a double delete" * doctest::should_fail()) {
+TEST_CASE("a block window is destroyed without a double delete") {
 	check_destroyed_without_crash(BLOCK_WINDOW);
 }
 
-TEST_CASE("a tileset window is destroyed without a double delete" * doctest::should_fail()) {
+TEST_CASE("a tileset window is destroyed without a double delete") {
 	check_destroyed_without_crash(TILESET_WINDOW);
 }
 
-TEST_CASE("a palette window is destroyed without a double delete" * doctest::should_fail()) {
+TEST_CASE("a palette window is destroyed without a double delete") {
 	check_destroyed_without_crash(PALETTE_WINDOW);
 }
 
-TEST_CASE("a monochrome palette window is destroyed without a double delete" * doctest::should_fail()) {
+TEST_CASE("a monochrome palette window is destroyed without a double delete") {
 	check_destroyed_without_crash(MONOCHROME_PALETTE_WINDOW);
 }
 
-TEST_CASE("an option dialog is destroyed without a double delete" * doctest::should_fail()) {
+TEST_CASE("an option dialog is destroyed without a double delete") {
 	for (const WindowRow &row : OPTION_DIALOGS) { check_destroyed_without_crash(row); }
 }
 
-TEST_CASE("destroying a window frees everything it allocated" * doctest::should_fail()) {
+TEST_CASE("destroying a window frees everything it allocated") {
 	for (const WindowRow &row : every_window_and_dialog()) {
 		INFO(std::string(row.name));
 		ChildOutcome outcome = run_in_child(row.life_cycle, true);

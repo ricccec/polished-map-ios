@@ -35,16 +35,11 @@ Block_Window::Block_Window(int x, int y) : _dx(x), _dy(y), _tileset(NULL), _meta
 	_selected(NULL), _chips(), _collision_inputs(), _bin_collision_spinners(), _ok_button(NULL), _cancel_button(NULL) {}
 
 Block_Window::~Block_Window() {
+	for (int q = 0; q < NUM_QUADRANTS; q++) {
+		Image::delete_deimage(_collision_inputs[q]);
+		Image::delete_deimage(_bin_collision_spinners[q]);
+	}
 	delete _window;
-	delete _tileset_heading;
-	delete _tile_heading;
-	delete _multiedit_heading;
-	delete _metatile_heading;
-	delete _hover_tile_heading;
-	delete _tileset_group;
-	delete _metatile_group;
-	delete _cancel_button;
-	delete _ok_button;
 }
 
 void Block_Window::initialize() {

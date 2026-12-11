@@ -60,7 +60,6 @@ private:
 	friend class Roof_Options_Dialog;
 public:
 	Map_Options_Dialog(const char *t);
-	~Map_Options_Dialog();
 	bool limit_blk_options(const char *filename, const char *directory, Map_Attributes &attrs);
 	inline uint8_t map_width(void) const { return (uint8_t)_map_width->value(); }
 	inline uint8_t map_height(void) const { return (uint8_t)_map_height->value(); }
@@ -96,7 +95,6 @@ private:
 	Anchor_Button *_anchor_buttons[9];
 public:
 	Resize_Dialog(const char *t);
-	~Resize_Dialog();
 	inline uint8_t map_width(void) const { return (uint8_t)_map_width->value(); }
 	inline uint8_t map_height(void) const { return (uint8_t)_map_height->value(); }
 	inline void map_size(uint8_t w, uint8_t h) { initialize(); _map_width->default_value(w); _map_height->default_value(h); }
@@ -117,7 +115,6 @@ private:
 	Default_Spinner *_num_metatiles;
 public:
 	Add_Sub_Dialog(const char *t);
-	~Add_Sub_Dialog();
 	inline size_t num_metatiles(void) const { return (size_t)_num_metatiles->value(); }
 	inline void num_metatiles(size_t n) { initialize(); _num_metatiles->default_value((double)n); }
 protected:
@@ -131,7 +128,6 @@ private:
 	Default_Spinner *_overworld_map_size;
 public:
 	Overworld_Map_Size_Dialog(const char *t);
-	~Overworld_Map_Size_Dialog();
 	inline size_t overworld_map_size(void) const { return (size_t)_overworld_map_size->value(); }
 	inline void overworld_map_size(size_t n) { initialize(); _overworld_map_size->default_value((double)n); }
 protected:
@@ -145,7 +141,6 @@ private:
 	Map_Options_Dialog *_map_options_dialog;
 public:
 	Tileset_Options_Dialog(const char *t, Map_Options_Dialog *mod);
-	~Tileset_Options_Dialog();
 	bool limit_tileset_options(const char *old_tileset_name);
 	const char *tileset(void) const;
 protected:
@@ -159,7 +154,6 @@ private:
 	Map_Options_Dialog *_map_options_dialog;
 public:
 	Roof_Options_Dialog(const char *t, Map_Options_Dialog *mod);
-	~Roof_Options_Dialog();
 	bool limit_roof_options(const char *old_roof_name);
 	const char *roof(void) const;
 protected:
@@ -175,7 +169,6 @@ private:
 	Default_Hex_Spinner *_hex_event_x, *_hex_event_y;
 public:
 	Event_Options_Dialog(const char *t);
-	~Event_Options_Dialog();
 	void use_event(const Event *e);
 	void update_event(Event *e) const;
 protected:

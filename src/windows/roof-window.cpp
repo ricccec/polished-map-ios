@@ -48,19 +48,9 @@ Roof_Window::Roof_Window(int x, int y) : _dx(x), _dy(y), _tileset(NULL), _cancel
 	_swatch4(NULL), _chosen(NULL), _ok_button(NULL), _cancel_button(NULL), _copied(false), _clipboard(0), _debounce() {}
 
 Roof_Window::~Roof_Window() {
+	Image::delete_deimage(_copy_tb);
+	Image::delete_deimage(_paste_tb);
 	delete _window;
-	delete _roof_heading;
-	delete _tile_heading;
-	delete _roof_group;
-	delete _tile_group;
-	delete _copy_tb;
-	delete _paste_tb;
-	delete _swatch1;
-	delete _swatch2;
-	delete _swatch3;
-	delete _swatch4;
-	delete _ok_button;
-	delete _cancel_button;
 }
 
 void Roof_Window::initialize() {

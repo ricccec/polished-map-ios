@@ -37,17 +37,6 @@ Abstract_Palette_Window::Abstract_Palette_Window(int x, int y) : _dx(x), _dy(y),
 
 Abstract_Palette_Window::~Abstract_Palette_Window() {
 	delete _window;
-	delete _color_group;
-	delete _red_spinner;
-	delete _green_spinner;
-	delete _blue_spinner;
-	delete _red_slider;
-	delete _green_slider;
-	delete _blue_slider;
-	delete _hex_color_rgb;
-	delete _hex_color_swatch;
-	delete _ok_button;
-	delete _cancel_button;
 }
 
 void Abstract_Palette_Window::initialize() {
@@ -307,11 +296,6 @@ void Abstract_Palette_Window::swap_colors_cb(Fl_Widget *, Abstract_Palette_Windo
 Palette_Window::Palette_Window(int x, int y) : Abstract_Palette_Window(x, y), _palette_heading_group(NULL),
 	_palette_headings(), _color_buttons() {}
 
-Palette_Window::~Palette_Window() {
-	delete _palette_heading_group;
-	delete _color_group;
-}
-
 static const char *palette_labels[NUM_GAME_PALETTES] = {"GRAY:", "RED:", "GREEN:", "WATER:", "YELLOW:", "BROWN:", "ROOF:", "TEXT:"};
 
 void Palette_Window::initial_setup() {
@@ -371,11 +355,6 @@ void Palette_Window::apply_modifications() {
 
 Monochrome_Palette_Window::Monochrome_Palette_Window(int x, int y) : Abstract_Palette_Window(x, y),
 	_palette_heading(NULL), _color_buttons() {}
-
-Monochrome_Palette_Window::~Monochrome_Palette_Window() {
-	delete _palette_heading;
-	delete _color_group;
-}
 
 void Monochrome_Palette_Window::initial_setup() {
 	// Populate window

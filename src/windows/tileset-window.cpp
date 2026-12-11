@@ -61,21 +61,9 @@ Tileset_Window::Tileset_Window(int x, int y) : _dx(x), _dy(y), _tileset(NULL), _
 	_copied(false), _clipboard(0), _debounce() {}
 
 Tileset_Window::~Tileset_Window() {
+	Image::delete_deimage(_copy_tb);
+	Image::delete_deimage(_paste_tb);
 	delete _window;
-	delete _tileset_heading;
-	delete _tile_heading;
-	delete _tileset_group;
-	delete _tile_group;
-	delete _copy_tb;
-	delete _paste_tb;
-	delete _swatch1;
-	delete _swatch2;
-	delete _swatch3;
-	delete _swatch4;
-	delete _palette;
-	delete _priority;
-	delete _ok_button;
-	delete _cancel_button;
 }
 
 void Tileset_Window::initialize() {

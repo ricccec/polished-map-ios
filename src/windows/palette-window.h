@@ -71,7 +71,6 @@ private:
 	Color_Button *_color_buttons[NUM_GAME_PALETTES][NUM_HUES];
 public:
 	Palette_Window(int x, int y);
-	~Palette_Window();
 private:
 	void initial_setup(void);
 	void refresh(void);
@@ -85,7 +84,6 @@ private:
 	Color_Button *_color_buttons[NUM_HUES];
 public:
 	Monochrome_Palette_Window(int x, int y);
-	~Monochrome_Palette_Window();
 private:
 	void initial_setup(void);
 	void refresh(void);

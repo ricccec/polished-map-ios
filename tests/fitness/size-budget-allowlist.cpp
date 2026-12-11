@@ -16,11 +16,11 @@ const std::map<std::string, int> FILES_OVER_BUDGET = {
 	{"util/themes.cpp", 3222},
 	{"widgets/map-buttons.cpp", 458},
 	{"widgets/widgets.cpp", 595},
-	{"windows/block-window.cpp", 329},
-	{"windows/option-dialogs.cpp", 1233},
-	{"windows/palette-window.cpp", 418},
-	{"windows/roof-window.cpp", 411},
-	{"windows/tileset-window.cpp", 529},
+	{"windows/block-window.cpp", 324},
+	{"windows/option-dialogs.cpp", 1179},
+	{"windows/palette-window.cpp", 397},
+	{"windows/roof-window.cpp", 401},
+	{"windows/tileset-window.cpp", 517},
 };
 
 const std::map<std::string, int> FUNCTIONS_OVER_BUDGET = {

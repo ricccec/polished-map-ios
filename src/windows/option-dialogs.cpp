@@ -22,9 +22,6 @@ Option_Dialog::Option_Dialog(int w, const char *t) : _width(w), _title(t), _canc
 
 Option_Dialog::~Option_Dialog() {
 	delete _dialog;
-	delete _content;
-	delete _ok_button;
-	delete _cancel_button;
 }
 
 void Option_Dialog::initialize() {
@@ -98,16 +95,6 @@ void Option_Dialog::cancel_cb(Fl_Widget *, Option_Dialog *od) {
 Map_Options_Dialog::Map_Options_Dialog(const char *t) : Option_Dialog(300, t), _max_tileset_name_length(0), _max_roof_name_length(0),
 	_map_header(NULL), _map_size(NULL), _map_width(NULL), _map_height(NULL), _map_sizes(NULL), _tileset(NULL), _roof(NULL),
 	_valid_sizes(), _original_names() {}
-
-Map_Options_Dialog::~Map_Options_Dialog() {
-	delete _map_header;
-	delete _map_size;
-	delete _map_width;
-	delete _map_height;
-	delete _map_sizes;
-	delete _tileset;
-	delete _roof;
-}
 
 const char *Map_Options_Dialog::tileset(void) const {
 	if (!_tileset->mvalue()) { return NULL; }
@@ -636,12 +623,6 @@ public:
 
 Resize_Dialog::Resize_Dialog(const char *t) : Option_Dialog(220, t), _map_width(NULL), _map_height(NULL), _anchor_buttons() {}
 
-Resize_Dialog::~Resize_Dialog() {
-	delete _map_width;
-	delete _map_height;
-	for (Anchor_Button *ab : _anchor_buttons) { delete ab; }
-}
-
 Resize_Dialog::Hor_Align Resize_Dialog::horizontal_anchor() const {
 	if (_anchor_buttons[0]->value() || _anchor_buttons[3]->value() || _anchor_buttons[6]->value()) { return Hor_Align::LEFT; }
 	if (_anchor_buttons[2]->value() || _anchor_buttons[5]->value() || _anchor_buttons[8]->value()) { return Hor_Align::RIGHT; }
@@ -733,10 +714,6 @@ void Resize_Dialog::anchor_button_cb(Anchor_Button *ab, Resize_Dialog *rd) {
 
 Add_Sub_Dialog::Add_Sub_Dialog(const char *t) : Option_Dialog(194, t), _num_metatiles(NULL) {}
 
-Add_Sub_Dialog::~Add_Sub_Dialog() {
-	delete _num_metatiles;
-}
-
 void Add_Sub_Dialog::initialize_content() {
 	// Populate content group
 	_num_metatiles = new Default_Spinner(0, 0, 0, 0, "Blocks:");
@@ -758,11 +735,6 @@ int Add_Sub_Dialog::refresh_content(int ww, int dy) {
 
 Overworld_Map_Size_Dialog::Overworld_Map_Size_Dialog(const char *t) : Option_Dialog(380, t), _description(NULL),
 	_overworld_map_size(NULL) {}
-
-Overworld_Map_Size_Dialog::~Overworld_Map_Size_Dialog() {
-	delete _description;
-	delete _overworld_map_size;
-}
 
 void Overworld_Map_Size_Dialog::initialize_content() {
 	// Populate content group
@@ -807,10 +779,6 @@ int Overworld_Map_Size_Dialog::refresh_content(int ww, int dy) {
 
 Tileset_Options_Dialog::Tileset_Options_Dialog(const char *t, Map_Options_Dialog *mod) : Option_Dialog(280, t),
 	_tileset(NULL), _map_options_dialog(mod) {}
-
-Tileset_Options_Dialog::~Tileset_Options_Dialog() {
-	delete _tileset;
-}
 
 bool Tileset_Options_Dialog::limit_tileset_options(const char *old_tileset_name) {
 	if (!_map_options_dialog) { return false; }
@@ -861,10 +829,6 @@ int Tileset_Options_Dialog::refresh_content(int ww, int dy) {
 Roof_Options_Dialog::Roof_Options_Dialog(const char *t, Map_Options_Dialog *mod) : Option_Dialog(280, t),
 	_roof(NULL), _map_options_dialog(mod) {}
 
-Roof_Options_Dialog::~Roof_Options_Dialog() {
-	delete _roof;
-}
-
 bool Roof_Options_Dialog::limit_roof_options(const char *old_roof_name) {
 	if (!_map_options_dialog) { return false; }
 	initialize();
@@ -910,15 +874,6 @@ int Roof_Options_Dialog::refresh_content(int ww, int dy) {
 Event_Options_Dialog::Event_Options_Dialog(const char *t) : Option_Dialog(300, t), _macro_heading(NULL),
 	_line_heading(NULL), _prefix(NULL), _suffix(NULL), _event_x(NULL), _event_y(NULL),
 	_hex_event_x(NULL), _hex_event_y(NULL) {}
-
-Event_Options_Dialog::~Event_Options_Dialog() {
-	delete _macro_heading;
-	delete _line_heading;
-	delete _prefix;
-	delete _suffix;
-	delete _event_x;
-	delete _event_y;
-}
 
 void Event_Options_Dialog::use_event(const Event *e) {
 	initialize();
@@ -1121,15 +1076,6 @@ Print_Options_Dialog::Print_Options_Dialog(const char *t) : _title(t), _copied(f
 
 Print_Options_Dialog::~Print_Options_Dialog() {
 	delete _dialog;
-	delete _show_heading;
-	delete _grid;
-	delete _ids;
-	delete _priority;
-	delete _events;
-	delete _warp_ids;
-	delete _export_button;
-	delete _copy_button;
-	delete _cancel_button;
 }
 
 void Print_Options_Dialog::initialize() {

@@ -151,3 +151,9 @@ bool Image::make_deimage(Fl_Widget *wgt) {
 	wgt->deimage(deimg);
 	return true;
 }
+
+void Image::delete_deimage(Fl_Widget *wgt) {
+	if (!wgt) { return; }
+	delete wgt->deimage();
+	wgt->deimage(NULL);
+}
