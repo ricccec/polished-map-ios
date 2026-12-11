@@ -205,7 +205,7 @@ bool Map_Options_Dialog::guess_map_size(const char *filename, const char *direct
 		trim(map);
 		if (map != constant) { continue; } // rgbasm is case-sensitive
 
-		int w, h;
+		int w = 0, h = 0;
 		if (read_map_constant_size(lss, field_order, w, h)) {
 			int i = add_map_size(w, h);
 			select_map_size(i);

@@ -34,20 +34,20 @@ static void check_text_is_not_a_size(const char *text, Map_Size_Field_Order orde
 	CHECK_FALSE(read.accepted);
 }
 
-TEST_CASE("a size line with the height missing is not a size" * doctest::should_fail()) {
+TEST_CASE("a size line with the height missing is not a size") {
 	check_text_is_not_a_size(" 3", WIDTH_FIRST);
 }
 
-TEST_CASE("a size line with the width missing is not a size" * doctest::should_fail()) {
+TEST_CASE("a size line with the width missing is not a size") {
 	check_text_is_not_a_size(" 3", HEIGHT_FIRST);
 }
 
-TEST_CASE("a size line with no numbers is not a size" * doctest::should_fail()) {
+TEST_CASE("a size line with no numbers is not a size") {
 	check_text_is_not_a_size("", WIDTH_FIRST);
 	check_text_is_not_a_size("", HEIGHT_FIRST);
 }
 
-TEST_CASE("a size line with two numbers and no separator is not a size" * doctest::should_fail()) {
+TEST_CASE("a size line with two numbers and no separator is not a size") {
 	check_text_is_not_a_size(" 3 4", WIDTH_FIRST);
 }
 

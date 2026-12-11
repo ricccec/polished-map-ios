@@ -19,5 +19,8 @@ bool read_map_constant_size(std::istringstream &fields, Map_Size_Field_Order ord
 	else {
 		fields >> height >> comma >> width;
 	}
+	if (fields.fail()) {
+		return false;
+	}
 	return is_valid_map_size(width, height);
 }
