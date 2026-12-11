@@ -409,11 +409,7 @@ void Main_Window::print_cb(Fl_Widget *, Main_Window *mw) {
 	if (!mw->_map.size()) { return; }
 
 	mw->_print_options_dialog->show(mw);
-	Config::print_grid(mw->_print_options_dialog->grid());
-	Config::print_ids(mw->_print_options_dialog->ids());
-	Config::print_priority(mw->_print_options_dialog->priority());
-	Config::print_events(mw->_print_options_dialog->events());
-	Config::print_warp_ids(mw->_print_options_dialog->warp_ids());
+	mw->_print_options_dialog->copy_options_to_config();
 	if (mw->_print_options_dialog->canceled()) { return; }
 
 	int w = (int)mw->_map.width() * METATILE_PX_SIZE, h = (int)mw->_map.height() * METATILE_PX_SIZE;

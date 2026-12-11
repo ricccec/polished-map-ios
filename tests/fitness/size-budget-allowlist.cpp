@@ -1,7 +1,7 @@
 #include "size-budget-allowlist.h"
 
 const std::map<std::string, int> FILES_OVER_BUDGET = {
-	{"app/main-window-callbacks.cpp", 1405},
+	{"app/main-window-callbacks.cpp", 1401},
 	{"app/main-window-edit.cpp", 298},
 	{"app/main-window-file.cpp", 1035},
 	{"app/main-window-view.cpp", 532},
@@ -27,7 +27,7 @@ const std::map<std::string, int> FUNCTIONS_OVER_BUDGET = {
 	{"app/main-window-callbacks.cpp:Main_Window::change_roof_cb", 53},
 	{"app/main-window-callbacks.cpp:Main_Window::close_cb", 52},
 	{"app/main-window-callbacks.cpp:Main_Window::exit_cb", 114},
-	{"app/main-window-callbacks.cpp:Main_Window::print_cb", 62},
+	{"app/main-window-callbacks.cpp:Main_Window::print_cb", 58},
 	{"app/main-window-edit.cpp:Main_Window::force_add_sub_metatiles", 71},
 	{"app/main-window-edit.cpp:Main_Window::resize_map", 92},
 	{"app/main-window-file.cpp:Main_Window::open_map#2", 218},

@@ -202,6 +202,13 @@ public:
 	inline void events(bool e) { initialize(); _events->value(e); }
 	inline bool warp_ids(void) const { return !!_warp_ids->value(); }
 	inline void warp_ids(bool w) { initialize(); _warp_ids->value(w); }
+	void copy_options_to_config(void) const {
+		Config::print_grid(grid());
+		Config::print_ids(ids());
+		Config::print_priority(priority());
+		Config::print_events(events());
+		Config::print_warp_ids(warp_ids());
+	}
 	void initialize(void);
 private:
 	void refresh(void);
