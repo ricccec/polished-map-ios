@@ -117,7 +117,7 @@ static void check_colors_are(Swatch_Test_Window &window, const Channels5 &first_
 	CHECK_MESSAGE(same_channels(second_now, second_color), "second colour is ", describe(second_now), ", expected ", describe(second_color));
 }
 
-TEST_CASE("holding Ctrl+X in the swatch window swaps the two colours once" * doctest::should_fail()) {
+TEST_CASE("holding Ctrl+X in the swatch window swaps the two colours once") {
 	INFO("first red selected, second green copied, press then key repeat");
 	FltkEventScope scope;
 	Swatch_Test_Window window;
@@ -127,7 +127,7 @@ TEST_CASE("holding Ctrl+X in the swatch window swaps the two colours once" * doc
 	check_colors_are(window, GREEN_COLOR, RED_COLOR);
 }
 
-TEST_CASE("releasing Ctrl+X in the swatch window does not swap again" * doctest::should_fail()) {
+TEST_CASE("releasing Ctrl+X in the swatch window does not swap again") {
 	INFO("first red selected, second green copied, press then release");
 	FltkEventScope scope;
 	Swatch_Test_Window window;
@@ -137,7 +137,7 @@ TEST_CASE("releasing Ctrl+X in the swatch window does not swap again" * doctest:
 	check_colors_are(window, GREEN_COLOR, RED_COLOR);
 }
 
-TEST_CASE("pressing Ctrl+X again after releasing it swaps again" * doctest::should_fail()) {
+TEST_CASE("pressing Ctrl+X again after releasing it swaps again") {
 	INFO("first red selected, second green copied, press, release, press");
 	FltkEventScope scope;
 	Swatch_Test_Window window;

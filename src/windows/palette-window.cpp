@@ -8,7 +8,7 @@
 Swatch_Window::Swatch_Window(int x, int y, int w, int h, const char *l) : Fl_Double_Window(x, y, w, h, l) {}
 
 int Swatch_Window::handle(int event) {
-	Palette_Window *lw = (Palette_Window *)user_data();
+	Abstract_Palette_Window *lw = (Abstract_Palette_Window *)user_data();
 	// FIX: actual cut/copy/paste events interfere here somehow, but not in Tile_Window::handle
 	if (Fl::event_text()) {
 		if (lw->_debounce) {
@@ -16,14 +16,14 @@ int Swatch_Window::handle(int event) {
 				lw->_debounce = false;
 			}
 		}
-		if (Fl::test_shortcut(FL_COMMAND + 'c')) {
-			Palette_Window::copy_color_cb(NULL, lw);
+		else if (Fl::test_shortcut(FL_COMMAND + 'c')) {
+			Abstract_Palette_Window::copy_color_cb(NULL, lw);
 		}
 		else if (Fl::test_shortcut(FL_COMMAND + 'v')) {
-			Palette_Window::paste_color_cb(NULL, lw);
+			Abstract_Palette_Window::paste_color_cb(NULL, lw);
 		}
 		else if (Fl::test_shortcut(FL_COMMAND + 'x')) {
-			Palette_Window::swap_colors_cb(NULL, lw);
+			Abstract_Palette_Window::swap_colors_cb(NULL, lw);
 			lw->_debounce = true;
 		}
 	}
