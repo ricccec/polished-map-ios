@@ -206,18 +206,18 @@ Metatileset::Result Metatileset::read_metatiles(const char *f)
 	uchar data[METATILE_SIZE * METATILE_SIZE] = {};
 	while (!feof(file))
 	{
-		// File has foo many metatiles?
-		if (_num_metatiles == MAX_NUM_METATILES)
-		{
-			fclose(file);
-			return (_result = Result::META_TOO_LONG);
-		}
 		// Read next metatile into data
 		size_t c = fread(data, 1, METATILE_SIZE * METATILE_SIZE, file);
 		if (!c)
 		{
 			break;
 		} // end of file
+		// File has foo many metatiles?
+		if (_num_metatiles == MAX_NUM_METATILES)
+		{
+			fclose(file);
+			return (_result = Result::META_TOO_LONG);
+		}
 		if (c < METATILE_SIZE * METATILE_SIZE)
 		{
 			fclose(file);

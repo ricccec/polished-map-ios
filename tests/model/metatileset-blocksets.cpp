@@ -110,7 +110,7 @@ static void read_blockset_and_check(const EntryCountRow &row, size_t stray_bytes
 	if (expected_size > 1) { check_metatile_holds_entry(metatileset, 0); }
 }
 
-TEST_CASE("a blockset file of exactly 256 metatiles is read whole" * doctest::should_fail()) {
+TEST_CASE("a blockset file of exactly 256 metatiles is read whole") {
 	const EntryCountRow row = {"256 entries", MAX_NUM_METATILES};
 	read_blockset_and_check(row, 0, Result::META_OK, MAX_NUM_METATILES);
 }
