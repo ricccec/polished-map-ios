@@ -127,6 +127,17 @@ TEST_CASE("holding Ctrl+X in the swatch window swaps the two colours once") {
 	check_colors_are(window, GREEN_COLOR, RED_COLOR);
 }
 
+TEST_CASE("a second key repeat of Ctrl+X in the swatch window does not swap again") {
+	INFO("first red selected, second green copied, press then two key repeats");
+	FltkEventScope scope;
+	Swatch_Test_Window window;
+	window.give_colors_and_copy_the_second(RED_COLOR, GREEN_COLOR);
+	window.send_key(FL_KEYBOARD, KEY_SWAP);
+	window.send_key(FL_KEYBOARD, KEY_SWAP);
+	window.send_key(FL_KEYBOARD, KEY_SWAP);
+	check_colors_are(window, GREEN_COLOR, RED_COLOR);
+}
+
 TEST_CASE("releasing Ctrl+X in the swatch window does not swap again") {
 	INFO("first red selected, second green copied, press then release");
 	FltkEventScope scope;
