@@ -75,55 +75,55 @@ static void check_canceled_switch_puts_back(const Tileset_Settings &initial, con
 	check_settings_are(initial);
 }
 
-TEST_CASE("a canceled switch to 256 tiles leaves the setting off" * doctest::should_fail()) {
+TEST_CASE("a canceled switch to 256 tiles leaves the setting off") {
 	INFO("switch to 256 tiles");
 	TilesetSettingsScope scope(CRYSTAL_WITHOUT_256_TILES);
 	check_canceled_switch_puts_back(CRYSTAL_WITHOUT_256_TILES, requested_with_256_tiles(true));
 }
 
-TEST_CASE("a canceled switch off 256 tiles leaves the setting on" * doctest::should_fail()) {
+TEST_CASE("a canceled switch off 256 tiles leaves the setting on") {
 	INFO("switch off 256 tiles");
 	TilesetSettingsScope scope(CRYSTAL_WITH_256_TILES);
 	check_canceled_switch_puts_back(CRYSTAL_WITH_256_TILES, requested_with_256_tiles(false));
 }
 
-TEST_CASE("a canceled switch to monochrome puts back crystal palettes" * doctest::should_fail()) {
+TEST_CASE("a canceled switch to monochrome puts back crystal palettes") {
 	INFO("crystal to monochrome");
 	TilesetSettingsScope scope(CRYSTAL_WITHOUT_256_TILES);
 	check_canceled_switch_puts_back(CRYSTAL_WITHOUT_256_TILES, requested_monochrome());
 }
 
-TEST_CASE("a canceled switch to monochrome puts back prism" * doctest::should_fail()) {
+TEST_CASE("a canceled switch to monochrome puts back prism") {
 	INFO("prism to monochrome");
 	TilesetSettingsScope scope(PRISM_WITHOUT_256_TILES);
 	check_canceled_switch_puts_back(PRISM_WITHOUT_256_TILES, requested_monochrome());
 }
 
-TEST_CASE("a canceled switch to prism puts back crystal palettes" * doctest::should_fail()) {
+TEST_CASE("a canceled switch to prism puts back crystal palettes") {
 	INFO("crystal to prism");
 	TilesetSettingsScope scope(CRYSTAL_WITHOUT_256_TILES);
 	check_canceled_switch_puts_back(CRYSTAL_WITHOUT_256_TILES, requested_prism());
 }
 
-TEST_CASE("a canceled switch to prism puts back monochrome" * doctest::should_fail()) {
+TEST_CASE("a canceled switch to prism puts back monochrome") {
 	INFO("monochrome to prism");
 	TilesetSettingsScope scope(MONOCHROME_WITHOUT_256_TILES);
 	check_canceled_switch_puts_back(MONOCHROME_WITHOUT_256_TILES, requested_prism());
 }
 
-TEST_CASE("a canceled switch to crystal palettes puts back monochrome" * doctest::should_fail()) {
+TEST_CASE("a canceled switch to crystal palettes puts back monochrome") {
 	INFO("monochrome to crystal");
 	TilesetSettingsScope scope(MONOCHROME_WITHOUT_256_TILES);
 	check_canceled_switch_puts_back(MONOCHROME_WITHOUT_256_TILES, requested_crystal());
 }
 
-TEST_CASE("a canceled switch to crystal palettes puts back prism" * doctest::should_fail()) {
+TEST_CASE("a canceled switch to crystal palettes puts back prism") {
 	INFO("prism to crystal");
 	TilesetSettingsScope scope(PRISM_WITHOUT_256_TILES);
 	check_canceled_switch_puts_back(PRISM_WITHOUT_256_TILES, requested_crystal());
 }
 
-TEST_CASE("a canceled palette switch leaves 256 tiles as it was" * doctest::should_fail()) {
+TEST_CASE("a canceled palette switch leaves 256 tiles as it was") {
 	INFO("monochrome switch with 256 tiles on");
 	TilesetSettingsScope scope(CRYSTAL_WITH_256_TILES);
 	check_canceled_switch_puts_back(CRYSTAL_WITH_256_TILES, requested_monochrome());

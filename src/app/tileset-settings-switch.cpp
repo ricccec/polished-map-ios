@@ -16,7 +16,9 @@ static void apply_tileset_settings(const Tileset_Settings &settings) {
 }
 
 bool switch_tileset_settings(const Tileset_Settings &requested, const std::function<bool()> &reload_tileset) {
+	const Tileset_Settings previous = current_tileset_settings();
 	apply_tileset_settings(requested);
-	reload_tileset();
-	return true;
+	const bool reloaded = reload_tileset();
+	if (!reloaded) { apply_tileset_settings(previous); }
+	return reloaded;
 }

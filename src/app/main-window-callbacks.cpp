@@ -950,6 +950,7 @@ void Main_Window::resize_cb(Fl_Widget *, Main_Window *mw) {
 }
 
 static const char *const DEFAULT_CHANGE_TILESET_PROMPT = "Change the tileset anyway?";
+static const char *const SWITCH_256_TILES_PROMPT = "Switching 256 Tiles reloads the tileset. Switch anyway?";
 
 void Main_Window::change_tileset_cb(Fl_Widget *w, Main_Window *mw) {
 	change_tileset(w, mw, DEFAULT_CHANGE_TILESET_PROMPT);
@@ -1010,6 +1011,13 @@ void Main_Window::switch_tileset_settings_and_reload(Main_Window *mw, const Tile
 		return change_tileset(NULL, mw, unsaved_prompt);
 	};
 	switch_tileset_settings(requested, reload_tileset);
+	mw->update_monochrome_controls();
+	if (Config::allow_256_tiles()) {
+		mw->_allow_256_tiles_mi->set();
+	}
+	else {
+		mw->_allow_256_tiles_mi->clear();
+	}
 }
 
 void Main_Window::edit_tileset_cb(Fl_Widget *, Main_Window *mw) {
@@ -1134,7 +1142,7 @@ void Main_Window::allow_priority_cb(Fl_Menu_ *m, Main_Window *mw) {
 void Main_Window::allow_256_tiles_cb(Fl_Menu_ *m, Main_Window *mw) {
 	Tileset_Settings requested = current_tileset_settings();
 	requested.allow_256_tiles = !!m->mvalue()->value();
-	switch_tileset_settings_and_reload(mw, requested, DEFAULT_CHANGE_TILESET_PROMPT);
+	switch_tileset_settings_and_reload(mw, requested, SWITCH_256_TILES_PROMPT);
 }
 
 void Main_Window::roof_custom_cb(Fl_Menu_ *, Main_Window *mw) {

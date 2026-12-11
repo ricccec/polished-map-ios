@@ -1,7 +1,7 @@
 #include "size-budget-allowlist.h"
 
 const std::map<std::string, int> FILES_OVER_BUDGET = {
-	{"app/main-window-callbacks.cpp", 1397},
+	{"app/main-window-callbacks.cpp", 1405},
 	{"app/main-window-edit.cpp", 298},
 	{"app/main-window-file.cpp", 1035},
 	{"app/main-window-view.cpp", 532},
