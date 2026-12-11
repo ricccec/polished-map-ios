@@ -109,6 +109,11 @@ TEST_CASE("a cancelled print dialog puts each box back to on when the saved opti
 	check_canceled_dialog_puts_boxes_back(ALL_ON, ALL_OFF);
 }
 
+TEST_CASE("a cancelled print dialog puts each box back from its own saved option") {
+	INFO("saved mixed off first, boxes mixed on first");
+	check_canceled_dialog_puts_boxes_back(MIXED_OFF_FIRST, MIXED_ON_FIRST);
+}
+
 TEST_CASE("an accepted print dialog copies each option") {
 	INFO("saved mixed off first, boxes mixed on first");
 	PrintOptionsScope scope(MIXED_OFF_FIRST);
