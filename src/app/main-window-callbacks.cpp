@@ -949,18 +949,23 @@ void Main_Window::resize_cb(Fl_Widget *, Main_Window *mw) {
 	}
 }
 
+static const char *const DEFAULT_CHANGE_TILESET_PROMPT = "Change the tileset anyway?";
+
 void Main_Window::change_tileset_cb(Fl_Widget *w, Main_Window *mw) {
-	if (!mw->_map.size()) { return; }
+	change_tileset(w, mw, DEFAULT_CHANGE_TILESET_PROMPT);
+}
+
+bool Main_Window::change_tileset(Fl_Widget *w, Main_Window *mw, const char *unsaved_prompt) {
+	if (!mw->_map.size()) { return true; }
 
 	const Tileset &tileset = mw->_metatileset.tileset();
 
 	if (mw->_metatileset.modified() || tileset.modified() || tileset.modified_roof()) {
 		std::string msg = mw->modified_filename();
-		msg = msg + " has unsaved changes!\n\n"
-			"Change the tileset anyway?";
+		msg = msg + " has unsaved changes!\n\n" + unsaved_prompt;
 		mw->_unsaved_dialog->message(msg);
 		mw->_unsaved_dialog->show(mw);
-		if (mw->_unsaved_dialog->canceled()) { return; }
+		if (mw->_unsaved_dialog->canceled()) { return false; }
 	}
 
 	char tileset_name[FL_PATH_MAX] = {};
@@ -973,12 +978,12 @@ void Main_Window::change_tileset_cb(Fl_Widget *w, Main_Window *mw) {
 			msg = msg + "Make sure the Options match\n" + basename + ".";
 			mw->_error_dialog->message(msg);
 			mw->_error_dialog->show(mw);
-			return;
+			return false;
 		}
 
 		mw->_tileset_options_dialog->show(mw);
 		bool canceled = mw->_tileset_options_dialog->canceled();
-		if (canceled) { return; }
+		if (canceled) { return false; }
 
 		strcpy(tileset_name, mw->_tileset_options_dialog->tileset());
 	}
@@ -991,12 +996,20 @@ void Main_Window::change_tileset_cb(Fl_Widget *w, Main_Window *mw) {
 		mw->_map.modified(false);
 		mw->_metatileset.modified(false);
 		close_cb(NULL, mw);
-		return;
+		return true;
 	}
 
 	mw->force_add_sub_metatiles(old_size, mw->_metatileset.size());
 	mw->_metatileset.modified(false);
 	mw->redraw();
+	return true;
+}
+
+void Main_Window::switch_tileset_settings_and_reload(Main_Window *mw, const Tileset_Settings &requested, const char *unsaved_prompt) {
+	const std::function<bool()> reload_tileset = [mw, unsaved_prompt]() {
+		return change_tileset(NULL, mw, unsaved_prompt);
+	};
+	switch_tileset_settings(requested, reload_tileset);
 }
 
 void Main_Window::edit_tileset_cb(Fl_Widget *, Main_Window *mw) {
@@ -1092,21 +1105,24 @@ void Main_Window::edit_current_palettes_cb(Fl_Widget *, Main_Window *mw) {
 }
 
 void Main_Window::default_palettes_cb(Fl_Menu_ *, Main_Window *mw) {
-	Config::monochrome(false);
-	Config::prism(false);
-	change_tileset_cb(NULL, mw);
+	Tileset_Settings requested = current_tileset_settings();
+	requested.monochrome = false;
+	requested.prism = false;
+	switch_tileset_settings_and_reload(mw, requested, DEFAULT_CHANGE_TILESET_PROMPT);
 }
 
 void Main_Window::monochrome_cb(Fl_Menu_ *, Main_Window *mw) {
-	Config::monochrome(true);
-	Config::prism(false);
-	change_tileset_cb(NULL, mw);
+	Tileset_Settings requested = current_tileset_settings();
+	requested.monochrome = true;
+	requested.prism = false;
+	switch_tileset_settings_and_reload(mw, requested, DEFAULT_CHANGE_TILESET_PROMPT);
 }
 
 void Main_Window::prism_cb(Fl_Menu_ *, Main_Window *mw) {
-	Config::prism(true);
-	Config::monochrome(false);
-	change_tileset_cb(NULL, mw);
+	Tileset_Settings requested = current_tileset_settings();
+	requested.prism = true;
+	requested.monochrome = false;
+	switch_tileset_settings_and_reload(mw, requested, DEFAULT_CHANGE_TILESET_PROMPT);
 }
 
 void Main_Window::allow_priority_cb(Fl_Menu_ *m, Main_Window *mw) {
@@ -1116,8 +1132,9 @@ void Main_Window::allow_priority_cb(Fl_Menu_ *m, Main_Window *mw) {
 }
 
 void Main_Window::allow_256_tiles_cb(Fl_Menu_ *m, Main_Window *mw) {
-	Config::allow_256_tiles(!!m->mvalue()->value());
-	change_tileset_cb(NULL, mw);
+	Tileset_Settings requested = current_tileset_settings();
+	requested.allow_256_tiles = !!m->mvalue()->value();
+	switch_tileset_settings_and_reload(mw, requested, DEFAULT_CHANGE_TILESET_PROMPT);
 }
 
 void Main_Window::roof_custom_cb(Fl_Menu_ *, Main_Window *mw) {

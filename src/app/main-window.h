@@ -30,6 +30,7 @@
 #include "palette-window.h"
 #include "scratch-window.h"
 #include "directory-chooser.h"
+#include "tileset-settings-switch.h"
 
 #define METATILES_PER_ROW 4
 
@@ -321,6 +322,8 @@ private:
 	static void add_sub_cb(Fl_Widget *w, Main_Window *mw);
 	static void resize_cb(Fl_Widget *w, Main_Window *mw);
 	static void change_tileset_cb(Fl_Widget *w, Main_Window *mw);
+	static bool change_tileset(Fl_Widget *w, Main_Window *mw, const char *unsaved_prompt);
+	static void switch_tileset_settings_and_reload(Main_Window *mw, const Tileset_Settings &requested, const char *unsaved_prompt);
 	static void change_roof_cb(Fl_Widget *w, Main_Window *mw);
 	static void edit_tileset_cb(Fl_Widget *w, Main_Window *mw);
 	static void edit_roof_cb(Fl_Widget *w, Main_Window *mw);
