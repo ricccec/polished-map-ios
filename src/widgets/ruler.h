@@ -19,4 +19,6 @@ public:
 	void draw(void);
 };
 
+void print_tick_label(char *s, int n, bool hex);
+
 #endif
