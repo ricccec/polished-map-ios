@@ -78,6 +78,9 @@
     <ClCompile Include="..\src\model\colors.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="..\src\icons.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="..\src\windows\directory-chooser.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

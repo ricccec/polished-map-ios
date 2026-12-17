@@ -112,6 +112,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="..\src\model\colors.cpp" />
+    <ClCompile Include="..\src\icons.cpp" />
     <ClCompile Include="..\src\io\config.cpp" />
     <ClCompile Include="..\src\windows\directory-chooser.cpp" />
     <ClCompile Include="..\src\model\event.cpp" />
