@@ -5,7 +5,7 @@ const std::map<std::string, int> FILES_OVER_BUDGET = {
 	{"app/main-window-edit.cpp", 298},
 	{"app/main-window-file.cpp", 1035},
 	{"app/main-window-view.cpp", 532},
-	{"app/main-window.cpp", 1064},
+	{"app/main-window.cpp", 1068},
 	{"app/main-window.h", 374},
 	{"io/config.cpp", 337},
 	{"model/colors.cpp", 427},

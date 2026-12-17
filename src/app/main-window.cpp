@@ -844,6 +844,9 @@ Main_Window::~Main_Window() {
 	delete _pal_load_chooser;
 	delete _pal_save_chooser;
 	delete _png_chooser;
+	delete _new_dir_chooser;
+	delete _roof_chooser;
+	delete _asm_chooser;
 	delete _error_dialog;
 	delete _warning_dialog;
 	delete _success_dialog;
@@ -856,6 +859,7 @@ Main_Window::~Main_Window() {
 	delete _print_options_dialog;
 	delete _resize_dialog;
 	delete _add_sub_dialog;
+	delete _overworld_map_size_dialog;
 	delete _help_window;
 	delete _block_window;
 	delete _tileset_window;
