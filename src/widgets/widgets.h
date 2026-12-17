@@ -169,7 +169,6 @@ public:
 	inline bool has_y_scroll(void) const { return !!scrollbar.visible(); }
 	inline void dnd_receiver(DnD_Receiver *dndr) { _dnd_receiver = dndr; }
 	inline void add_correlate(Fl_Widget *wgt) { _correlates.push_back(wgt); }
-	inline void clear_correlates(void) { _correlates.clear(); }
 	int handle(int event);
 	void scroll_to(int x, int y);
 private:
