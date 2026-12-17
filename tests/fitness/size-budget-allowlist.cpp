@@ -15,7 +15,7 @@ const std::map<std::string, int> FILES_OVER_BUDGET = {
 	{"model/tileset.cpp", 268},
 	{"util/themes.cpp", 3222},
 	{"widgets/map-buttons.cpp", 458},
-	{"widgets/widgets.cpp", 595},
+	{"widgets/widgets.cpp", 598},
 	{"windows/block-window.cpp", 324},
 	{"windows/option-dialogs.cpp", 1174},
 	{"windows/palette-window.cpp", 397},

@@ -32,6 +32,8 @@
 #define OS_NULL_MENU_ITEM(s, c, d, f) {"", s, c, d, f, FL_NORMAL_LABEL, OS_FONT, OS_FONT_SIZE, FL_FOREGROUND_COLOR}
 #define OS_MENU_ITEM(l, s, c, d, f) {OS_MENU_ITEM_PREFIX l OS_MENU_ITEM_SUFFIX, s, c, d, f, FL_NORMAL_LABEL, OS_FONT, OS_FONT_SIZE, FL_FOREGROUND_COLOR}
 
+void delete_child_deimages(Fl_Group *group);
+
 class DnD_Receiver : public Fl_Box {
 public:
 	static void deferred_callback(DnD_Receiver *dndr);

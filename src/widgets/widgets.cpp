@@ -593,3 +593,6 @@ Toolbar_Radio_Button::Toolbar_Radio_Button(int x, int y, int w, int h, const cha
 	Toolbar_Button(x, y, w, h, l) {
 	type(FL_RADIO_BUTTON);
 }
+
+void delete_child_deimages(Fl_Group *group) {
+}
