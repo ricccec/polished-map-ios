@@ -529,12 +529,12 @@ void Main_Window::view_event_script(Event *e) {
 #elif defined(__APPLE__)
 	if (fork() == 0) {
 		execl("/usr/bin/open", "open", _asm_file.c_str(), NULL);
-		exit(EXIT_SUCCESS);
+		_exit(EXIT_SUCCESS);
 	}
 #else
 	if (fork() == 0) {
 		execl("/usr/bin/xdg-open", "xdg-open", _asm_file.c_str(), NULL);
-		exit(EXIT_SUCCESS);
+		_exit(EXIT_SUCCESS);
 	}
 #endif
 }
