@@ -19,8 +19,6 @@ Tiled_Image::Tiled_Image(const char *f) : _tile_hues(), _num_tiles(0), _result(R
 	else if (ends_with_ignore_case(f, ".chr")) { read_asm_graphics(f); }
 }
 
-Tiled_Image::~Tiled_Image() {}
-
 Tiled_Image::Result Tiled_Image::read_png_graphics(const char *f) {
 	Fl_PNG_Image png(f);
 	if (png.fail()) { return (_result = Result::IMG_BAD_FILE); }

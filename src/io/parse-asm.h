@@ -11,7 +11,6 @@ private:
 	Result _result;
 public:
 	Parsed_Asm(const char *f);
-	inline ~Parsed_Asm() {}
 	inline size_t size(void) const { return _data.size(); }
 	inline uint8_t get(size_t i) const { return _data.at(i); }
 	inline Result result(void) const { return _result; }

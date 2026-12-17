@@ -301,11 +301,7 @@ void Event::draw_warp_id(int x, int y) const {
 void Event::draw_warp_id_zoomed(int x, int y) const {
 	fl_font(FL_COURIER, OS::is_consolas() ? 12 : 11);
 	char warp_id[4] = {};
-#if defined(_MSC_VER) && _MSC_VER < 1900
-	_snprintf_s(warp_id, sizeof(warp_id), _hex_coords ? "%X" : "%d", _warp_id);
-#else
 	snprintf(warp_id, sizeof(warp_id), _hex_coords ? "%X" : "%d", _warp_id);
-#endif
 	draw_outlined_text(warp_id, x-4, y-2, w(), h(), FL_ALIGN_BOTTOM_RIGHT | FL_ALIGN_INSIDE, FL_BLACK, FL_WHITE);
 }
 

@@ -21,7 +21,6 @@ private:
 	Result _result;
 public:
 	Tiled_Image(const char *f);
-	~Tiled_Image();
 	inline Hue tile_hue(size_t i, size_t x, size_t y) const {
 		return i < _num_tiles ? _tile_hues[(i * TILE_SIZE + y) * TILE_SIZE + x] : Hue::WHITE;
 	}
