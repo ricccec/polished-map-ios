@@ -13,7 +13,7 @@ Ruler::Ruler(int x, int y, int w, int h, const char *l) : Fl_Box(x, y, w, h, l),
 void print_tick_label(char *s, int n, bool hex) {
 	if (hex) {
 		if (n < 0) {
-			sprintf(s, "-%02X\n", -n);
+			sprintf(s, "-%02X", -n);
 		}
 		else {
 			sprintf(s, "%02X", n);

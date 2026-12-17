@@ -34,19 +34,19 @@ static void check_label_has_no_newline(int n, bool hex) {
 	CHECK(label.find(NEWLINE) == std::string::npos);
 }
 
-TEST_CASE("a negative hex tick label has no newline" * doctest::should_fail()) {
+TEST_CASE("a negative hex tick label has no newline") {
 	check_label_is(-1, HEX, "-01");
 	check_label_is(-2, HEX, "-02");
 }
 
-TEST_CASE("a negative hex tick label is the magnitude in two upper-case digits" * doctest::should_fail()) {
+TEST_CASE("a negative hex tick label is the magnitude in two upper-case digits") {
 	const Label_Row rows[] = {{-10, "-0A"}, {-16, "-10"}, {-255, "-FF"}};
 	for (const Label_Row &row : rows) {
 		check_label_is(row.n, HEX, row.expected);
 	}
 }
 
-TEST_CASE("a negative hex tick label contains nothing after its digits" * doctest::should_fail()) {
+TEST_CASE("a negative hex tick label contains nothing after its digits") {
 	const int values[] = {-1, -2, -16};
 	for (int n : values) {
 		INFO("n: " << n);
