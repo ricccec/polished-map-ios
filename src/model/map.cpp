@@ -30,8 +30,10 @@ void Map::block(uint8_t x, uint8_t y, Block *b) {
 
 Block *Map::block_under(Event *e) {
 	if (!e) { return NULL; }
-	int16_t bx = e->event_x() / 2, by = e->event_y() / 2;
-	return bx >= 0 && by >= 0 && bx < _width && by < _height ? block((uint8_t)bx, (uint8_t)by) : NULL;
+	int16_t x = e->event_x(), y = e->event_y();
+	if (x < 0 || y < 0) { return NULL; }
+	int16_t bx = x / 2, by = y / 2;
+	return bx < _width && by < _height ? block((uint8_t)bx, (uint8_t)by) : NULL;
 }
 
 void Map::clear() {

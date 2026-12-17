@@ -65,19 +65,19 @@ struct Map_With_Block_Per_Cell {
 	}
 };
 
-TEST_CASE_FIXTURE(Map_With_Block_Per_Cell, "an event at x -1 has no block" * doctest::should_fail()) {
+TEST_CASE_FIXTURE(Map_With_Block_Per_Cell, "an event at x -1 has no block") {
 	check_event_has_no_block(JUST_OUTSIDE, 0);
 	check_event_has_no_block(JUST_OUTSIDE, 1);
 	check_event_has_no_block(JUST_OUTSIDE, LAST_EVENT_Y);
 }
 
-TEST_CASE_FIXTURE(Map_With_Block_Per_Cell, "an event at y -1 has no block" * doctest::should_fail()) {
+TEST_CASE_FIXTURE(Map_With_Block_Per_Cell, "an event at y -1 has no block") {
 	check_event_has_no_block(0, JUST_OUTSIDE);
 	check_event_has_no_block(1, JUST_OUTSIDE);
 	check_event_has_no_block(LAST_EVENT_X, JUST_OUTSIDE);
 }
 
-TEST_CASE_FIXTURE(Map_With_Block_Per_Cell, "an event at x -1 and y -1 has no block" * doctest::should_fail()) {
+TEST_CASE_FIXTURE(Map_With_Block_Per_Cell, "an event at x -1 and y -1 has no block") {
 	check_event_has_no_block(JUST_OUTSIDE, JUST_OUTSIDE);
 }
 
