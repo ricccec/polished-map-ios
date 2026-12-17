@@ -1,11 +1,11 @@
 #include "size-budget-allowlist.h"
 
 const std::map<std::string, int> FILES_OVER_BUDGET = {
-	{"app/main-window-callbacks.cpp", 1401},
+	{"app/main-window-callbacks.cpp", 1393},
 	{"app/main-window-edit.cpp", 298},
-	{"app/main-window-file.cpp", 1035},
+	{"app/main-window-file.cpp", 1034},
 	{"app/main-window-view.cpp", 532},
-	{"app/main-window.cpp", 1069},
+	{"app/main-window.cpp", 1067},
 	{"app/main-window.h", 374},
 	{"io/config.cpp", 337},
 	{"model/colors.cpp", 427},
@@ -26,11 +26,11 @@ const std::map<std::string, int> FILES_OVER_BUDGET = {
 const std::map<std::string, int> FUNCTIONS_OVER_BUDGET = {
 	{"app/main-window-callbacks.cpp:Main_Window::change_roof_cb", 53},
 	{"app/main-window-callbacks.cpp:Main_Window::close_cb", 52},
-	{"app/main-window-callbacks.cpp:Main_Window::exit_cb", 114},
+	{"app/main-window-callbacks.cpp:Main_Window::exit_cb", 106},
 	{"app/main-window-callbacks.cpp:Main_Window::print_cb", 58},
 	{"app/main-window-edit.cpp:Main_Window::force_add_sub_metatiles", 71},
 	{"app/main-window-edit.cpp:Main_Window::resize_map", 92},
-	{"app/main-window-file.cpp:Main_Window::open_map#2", 218},
+	{"app/main-window-file.cpp:Main_Window::open_map#2", 217},
 	{"app/main-window-file.cpp:Main_Window::read_metatile_data", 108},
 	{"app/main-window-file.cpp:Main_Window::save_metatileset", 75},
 	{"app/main-window-file.cpp:Main_Window::save_tileset", 83},

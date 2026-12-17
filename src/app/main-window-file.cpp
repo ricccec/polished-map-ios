@@ -190,7 +190,6 @@ void Main_Window::open_map(const char *filename) {
 void Main_Window::open_map(const char *directory, const char *filename) {
 	// get map options
 	Map_Attributes attrs;
-	printf("limit_blk_options(%s, %s, %p)\n", filename, directory, &attrs);
 	if (!_map_options_dialog->limit_blk_options(filename, directory, attrs)) {
 		std::string msg = "This is not a valid project!\n\n"
 			"Make sure the Options are correct.";

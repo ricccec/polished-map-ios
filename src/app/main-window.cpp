@@ -918,7 +918,6 @@ bool Main_Window::maximized() const {
 		XFree(properties);
 	}
 	return numMax == 2;
-	return false;
 #endif
 // TODO: Implement for macOS
 return false;
@@ -1006,7 +1005,6 @@ int Main_Window::handle(int event) {
 		return 1;
 	case FL_SHORTCUT:
 		key = Fl::event_key();
-		//if (key & FL_KP == FL_KP) { key -= FL_KP; } // normalize numpad keys into digits
 		if (handle_metatile_hotkey(key)) { return 1; }
 		// F (no modifiers) toggles the selected metatile as a favorite
 		if (key == 'f' && !Fl::event_state(FL_CTRL | FL_META | FL_ALT | FL_SHIFT)

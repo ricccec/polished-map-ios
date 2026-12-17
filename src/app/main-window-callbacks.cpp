@@ -479,14 +479,6 @@ void Main_Window::exit_cb(Fl_Widget *, Main_Window *mw) {
 
 	mw->save_scratch();
 
-	/*if (mw->_edited_palettes) {
-		std::string msg = "The palettes have been edited!\n\n"
-			"Exit anyway?";
-		mw->_unsaved_dialog->message(msg);
-		mw->_unsaved_dialog->show(mw);
-		if (mw->_unsaved_dialog->canceled()) { return; }
-	}*/
-
 	// Save global config
 	Preferences::set("theme", (int)OS::current_theme());
 	if (mw->full_screen()) {
