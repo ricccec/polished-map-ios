@@ -834,6 +834,7 @@ Main_Window::Main_Window(int x, int y, int w, int h, const char *) : Fl_Overlay_
 
 Main_Window::~Main_Window() {
 	delete _menu_bar; // includes menu items
+	delete_child_deimages(_toolbar);
 	delete _toolbar; // includes toolbar buttons
 	delete _sidebar; // includes metatiles
 	delete _status_bar; // includes status bar fields

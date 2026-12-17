@@ -53,7 +53,7 @@ static Counting_Image *give_deimage(Fl_Widget *widget) {
 	return image;
 }
 
-TEST_CASE("delete_child_deimages frees the deimage of every child button and resets each pointer" * doctest::should_fail()) {
+TEST_CASE("delete_child_deimages frees the deimage of every child button and resets each pointer") {
 	Image_Cleanup cleanup;
 	Fl_Group group(GROUP_X, GROUP_Y, GROUP_WIDTH, GROUP_HEIGHT);
 	Fl_Button *buttons[3];
@@ -72,7 +72,7 @@ TEST_CASE("delete_child_deimages frees the deimage of every child button and res
 	}
 }
 
-TEST_CASE("delete_child_deimages frees the deimage and keeps the image of a button that has both" * doctest::should_fail()) {
+TEST_CASE("delete_child_deimages frees the deimage and keeps the image of a button that has both") {
 	Image_Cleanup cleanup;
 	Fl_Group group(GROUP_X, GROUP_Y, GROUP_WIDTH, GROUP_HEIGHT);
 	Fl_Button *button = add_button(0);
@@ -89,7 +89,7 @@ TEST_CASE("delete_child_deimages frees the deimage and keeps the image of a butt
 	CHECK(button->image() == image);
 }
 
-TEST_CASE("delete_child_deimages frees only the deimage among children with and without one" * doctest::should_fail()) {
+TEST_CASE("delete_child_deimages frees only the deimage among children with and without one") {
 	Image_Cleanup cleanup;
 	Fl_Group group(GROUP_X, GROUP_Y, GROUP_WIDTH, GROUP_HEIGHT);
 	Fl_Box *box = new Fl_Box(GROUP_X, GROUP_Y, BUTTON_WIDTH, GROUP_HEIGHT);
@@ -107,7 +107,7 @@ TEST_CASE("delete_child_deimages frees only the deimage among children with and 
 	CHECK(box->deimage() == NULL);
 }
 
-TEST_CASE("delete_child_deimages leaves the group and its own deimage alone" * doctest::should_fail()) {
+TEST_CASE("delete_child_deimages leaves the group and its own deimage alone") {
 	Image_Cleanup cleanup;
 	Fl_Group group(GROUP_X, GROUP_Y, GROUP_WIDTH, GROUP_HEIGHT);
 	Fl_Button *button = add_button(0);
@@ -124,7 +124,7 @@ TEST_CASE("delete_child_deimages leaves the group and its own deimage alone" * d
 	CHECK(group.child(0) == button);
 }
 
-TEST_CASE("delete_child_deimages called twice frees each deimage once and keeps the pointers null" * doctest::should_fail()) {
+TEST_CASE("delete_child_deimages called twice frees each deimage once and keeps the pointers null") {
 	Image_Cleanup cleanup;
 	Fl_Group group(GROUP_X, GROUP_Y, GROUP_WIDTH, GROUP_HEIGHT);
 	Fl_Button *first = add_button(0);

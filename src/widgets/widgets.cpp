@@ -10,6 +10,7 @@
 #include <FL/fl_draw.H>
 #pragma warning(pop)
 
+#include "image.h"
 #include "themes.h"
 #include "utils.h"
 #include "widgets.h"
@@ -595,4 +596,8 @@ Toolbar_Radio_Button::Toolbar_Radio_Button(int x, int y, int w, int h, const cha
 }
 
 void delete_child_deimages(Fl_Group *group) {
+	for (int i = 0; i < group->children(); i++) {
+		Fl_Widget *child = group->child(i);
+		Image::delete_deimage(child);
+	}
 }
