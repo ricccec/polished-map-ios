@@ -43,32 +43,27 @@ static void check_edit_shows(Hex_Spinner &spinner, const char *typed, const char
 	CHECK(spinner.value() == value);
 }
 
-TEST_CASE("a typed digit is shown padded to the spinner's format" * doctest::should_fail()
-	* doctest::description("an in-range typed value is re-shown in the format")) {
+TEST_CASE("a typed digit is shown padded to the spinner's format") {
 	Hex_Spinner spinner(SPINNER_X, SPINNER_Y, SPINNER_WIDTH, SPINNER_HEIGHT);
 	check_edit_shows(spinner, "3", "03", 3);
 }
 
-TEST_CASE("a typed lower-case digit is shown upper-case in the spinner's format" * doctest::should_fail()
-	* doctest::description("an in-range typed value is re-shown in the format")) {
+TEST_CASE("a typed lower-case digit is shown upper-case in the spinner's format") {
 	Hex_Spinner spinner(SPINNER_X, SPINNER_Y, SPINNER_WIDTH, SPINNER_HEIGHT);
 	check_edit_shows(spinner, "a", "0A", 10);
 }
 
-TEST_CASE("a typed plus sign is dropped when the value is shown" * doctest::should_fail()
-	* doctest::description("an in-range typed value is re-shown in the format")) {
+TEST_CASE("a typed plus sign is dropped when the value is shown") {
 	Hex_Spinner spinner(SPINNER_X, SPINNER_Y, SPINNER_WIDTH, SPINNER_HEIGHT);
 	check_edit_shows(spinner, "+5", "05", 5);
 }
 
-TEST_CASE("an emptied input shows zero in the spinner's format" * doctest::should_fail()
-	* doctest::description("an in-range typed value is re-shown in the format")) {
+TEST_CASE("an emptied input shows zero in the spinner's format") {
 	Hex_Spinner spinner(SPINNER_X, SPINNER_Y, SPINNER_WIDTH, SPINNER_HEIGHT);
 	check_edit_shows(spinner, "", "00", 0);
 }
 
-TEST_CASE("a typed value is shown in the format the spinner was given" * doctest::should_fail()
-	* doctest::description("an in-range typed value is re-shown in the spinner's own format")) {
+TEST_CASE("a typed value is shown in the format the spinner was given") {
 	Hex_Spinner spinner(SPINNER_X, SPINNER_Y, SPINNER_WIDTH, SPINNER_HEIGHT);
 	spinner.range(0, THREE_DIGIT_MAXIMUM);
 	spinner.format("%03X");

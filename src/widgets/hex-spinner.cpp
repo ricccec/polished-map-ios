@@ -122,15 +122,14 @@ void Hex_Spinner::input_cb(Hex_Input *, Hex_Spinner *hs) {
 	int v = strtol(hs->_input.value(), NULL, 16);
 	if (v < hs->_minimum) {
 		hs->_value = hs->_minimum;
-		hs->update();
 	}
 	else if (v > hs->_maximum) {
 		hs->_value = hs->_maximum;
-		hs->update();
 	}
 	else {
 		hs->_value = v;
 	}
+	hs->update();
 	hs->set_changed();
 	hs->do_callback();
 }
