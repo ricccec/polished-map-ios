@@ -294,7 +294,7 @@ void Abstract_Palette_Window::swap_colors_cb(Fl_Widget *, Abstract_Palette_Windo
 }
 
 Palette_Window::Palette_Window(int x, int y) : Abstract_Palette_Window(x, y), _palette_heading_group(NULL),
-	_palette_headings(), _color_buttons() {}
+	_color_buttons() {}
 
 static const char *palette_labels[NUM_GAME_PALETTES] = {"GRAY:", "RED:", "GREEN:", "WATER:", "YELLOW:", "BROWN:", "ROOF:", "TEXT:"};
 

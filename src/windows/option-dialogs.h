@@ -37,7 +37,6 @@ protected:
 	void refresh(void);
 	virtual void initialize_content(void) = 0;
 	virtual int refresh_content(int ww, int dy) = 0;
-	virtual void finish(void) {}
 public:
 	inline bool initialized(void) const { return !!_dialog; }
 	void show(const Fl_Widget *p);
